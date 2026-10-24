@@ -48,12 +48,19 @@
     "swift-lsp@claude-plugins-official": true,
     "ruby-lsp@claude-plugins-official": true
   },
+  "effortLevel": "high",
   "pluginConfigs": {
     "cc-plugin-agents-md@builtin": {
-      "options": { "instructionFiles": "claude-md-and-agents-md" }
+      "options": {
+        "instructionFiles": "claude-md-and-agents-md"
+      }
+    },
+    "ecc@ecc": {
+      "options": {
+        "hook_profile": "minimal"
+      }
     }
   },
-  "effortLevel": "high",
   "tui": "default",
   "skipDangerousModePermissionPrompt": true,
   "skipWorkflowUsageWarning": true,
