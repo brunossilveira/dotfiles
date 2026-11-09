@@ -84,7 +84,7 @@ to the final verification phase.
 ## 5. Final verification
 
 After all edits, run the full local check suite: typecheck for every affected
-package, the Ruby, Python, and TS tests, lint/qlty, and diff coverage. This is
+package, the Ruby, Python, and TS tests, lint, and diff coverage. This is
 the single final verification phase; do not duplicate it earlier. If a failure
 requires an edit, fix it and rerun the full suite before committing.
 
