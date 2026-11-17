@@ -46,8 +46,19 @@
   },
   "enabledPlugins": {
     "swift-lsp@claude-plugins-official": true,
-    "ruby-lsp@claude-plugins-official": true
+    "ruby-lsp@claude-plugins-official": true,
+    "great-questions@great-questions-local": true,
+    "rust-analyzer-lsp@claude-plugins-official": true
   },
+  "extraKnownMarketplaces": {
+    "great-questions-local": {
+      "source": {
+        "source": "directory",
+        "path": "/home/brunosilveira/.local/share/Great Questions/plugin"
+      }
+    }
+  },
+  "effortLevel": "high",
   "pluginConfigs": {
     "cc-plugin-agents-md@builtin": {
       "options": {
@@ -55,7 +66,6 @@
       }
     }
   },
-  "effortLevel": "high",
   "tui": "default",
   "skipDangerousModePermissionPrompt": true,
   "skipWorkflowUsageWarning": true,
