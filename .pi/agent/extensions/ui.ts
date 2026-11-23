@@ -175,10 +175,6 @@ export default function (pi: ExtensionAPI) {
 		turnCount++;
 	});
 
-	pi.on("session_switch", async (event) => {
-		if (event.reason === "new") turnCount = 0;
-	});
-
 	// --- Header + Footer ---
 
 	pi.on("session_start", async (_event, ctx) => {

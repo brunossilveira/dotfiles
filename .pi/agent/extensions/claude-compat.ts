@@ -85,11 +85,14 @@ export default function (pi: ExtensionAPI) {
 					const { body } = parseFrontmatter(fs.readFileSync(filePath, "utf-8"));
 					const prompt = args ? `${body.trim()}\n\nArguments: ${args}` : body.trim();
 					cmdCtx.ui.notify(`Running claude:${name}`, "info");
-					pi.sendMessage({
-						role: "user",
-						content: [{ type: "text", text: prompt }],
-						display: false,
-					});
+					pi.sendMessage(
+						{
+							customType: "claude-command",
+							content: [{ type: "text", text: prompt }],
+							display: false,
+						},
+						{ triggerTurn: true },
+					);
 				},
 			});
 		}
