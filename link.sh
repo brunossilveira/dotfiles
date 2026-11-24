@@ -123,6 +123,7 @@ DIRECTORY_SYMLINKS=(
     ".claude/hooks"
     ".pi/agent/extensions"
     ".pi/agent/agents"
+    ".pi/durable"
     ".codex/hooks"
     "config/opencode/commands"
     # .claude/commands re-exposed as skills. Codex dropped custom prompts, and

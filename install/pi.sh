@@ -21,5 +21,8 @@ else
   exit 1
 fi
 
+info "Installing pi-durable runner dependencies..."
+npm ci --prefix "$(cd "$(dirname "$0")/.." && pwd)/.pi/durable" --ignore-scripts --no-audit --no-fund
+
 # ~/.pi/agent/AGENTS.md is handled by link.sh — .pi/agent/AGENTS.md is a repo
 # symlink to .agents/AGENTS.md, same as .codex/AGENTS.md.

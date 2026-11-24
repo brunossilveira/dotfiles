@@ -60,6 +60,11 @@ Personal dotfiles repo. Config files are symlinked to `$HOME` via `link.sh`.
     Never point `~/.config/opencode/plugins/shared-harness.js` at editable repository source or
     edit files under `~/.local/share/opencode/dotfiles-plugins/`. A pre-response hook previously
     crashed every prompt after an untested live edit; preserve this activation gate.
+- `.pi/durable/` is a standalone crash-resumable coding agent on `@earendil-works/pi-durable` (experimental,
+  pinned; its API changes between releases). It is not a PI extension and shares none of `.pi/agent/extensions`.
+  `link.sh` links it to `~/.pi/durable`, the `pi-durable` alias runs it, sessions live in
+  `~/.pi/agent/durable-sessions/`. Install deps with `npm ci --prefix .pi/durable --ignore-scripts`; validate with
+  `npm --prefix .pi/durable run check` before bumping its pins.
 - Codex follows *directory* symlinks but silently skips a symlinked `SKILL.md` — a skill's
   `SKILL.md` must be a real file or the skill vanishes with no error.
 - Codex refuses to run a non-managed hook until it is trusted — run `/hooks` inside Codex after
