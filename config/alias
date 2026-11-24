@@ -39,9 +39,6 @@ alias tagit='/usr/local/bin/ctags -R'
 alias cw="claude --worktree"
 alias claude-virgin='claude --setting-sources project --mcp-config <(jq "{mcpServers}" ~/.claude.json)'
 
-# PI durable runner (.pi/durable)
-alias pi-durable='node --disable-warning=ExperimentalWarning ~/.pi/durable/cli.ts'
-
 # Typos
 alias vim="nvim"
 
