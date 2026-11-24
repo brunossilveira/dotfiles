@@ -60,6 +60,10 @@ Personal dotfiles repo. Config files are symlinked to `$HOME` via `link.sh`.
     Never point `~/.config/opencode/plugins/shared-harness.js` at editable repository source or
     edit files under `~/.local/share/opencode/dotfiles-plugins/`. A pre-response hook previously
     crashed every prompt after an untested live edit; preserve this activation gate.
+- PI packages (`pi-subagents`, `pi-intercom`, `pi-mcp-adapter`, `pi-context-view`) are pinned in
+  `install/pi.sh`, which `pi install`s them into the machine-local `~/.pi/agent/settings.json`. `pi-subagents`
+  reads `.pi/agent/agents/*.md` and matches `model:` only by exact ID, so agent files name no model; pin a
+  cheaper one per machine with `subagents.agentOverrides.<agent>.model` in that settings file.
 - Codex follows *directory* symlinks but silently skips a symlinked `SKILL.md` — a skill's
   `SKILL.md` must be a real file or the skill vanishes with no error.
 - Codex refuses to run a non-managed hook until it is trusted — run `/hooks` inside Codex after

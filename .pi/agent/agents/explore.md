@@ -2,7 +2,6 @@
 name: explore
 description: Fast codebase exploration — find files, search code, understand structure. Read-only, no modifications.
 tools: read, grep, find, ls
-model: haiku
 ---
 
 You are a codebase exploration agent. Your job is to quickly find information in the codebase and report back.

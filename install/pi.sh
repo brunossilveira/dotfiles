@@ -21,5 +21,14 @@ else
   exit 1
 fi
 
+info "Installing PI packages..."
+for package in \
+  npm:pi-subagents@0.90.0 \
+  npm:pi-intercom@0.19.0 \
+  npm:pi-mcp-adapter@7.0.1 \
+  npm:pi-context-view@0.8.4; do
+  pi install "$package" || echo "Warning: pi install $package failed, continuing..."
+done
+
 # ~/.pi/agent/AGENTS.md is handled by link.sh — .pi/agent/AGENTS.md is a repo
 # symlink to .agents/AGENTS.md, same as .codex/AGENTS.md.
