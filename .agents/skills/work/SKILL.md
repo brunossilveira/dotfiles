@@ -123,16 +123,26 @@ unproven, and the count of dropped findings with why. Do not act on them before
 the user has seen them. Afterwards run `git worktree remove --force
 "$WORKTREE_DIR"`.
 
-## 7. Drive the PR to green (tickets, or when asked for a PR)
+## 7. Drive the PR to merge-ready (tickets, or when asked for a PR)
 
-Open the PR with the `open-pr` skill. Then loop until every check is green:
+Open the PR with the `open-pr` skill. Then loop until the PR is merge-ready:
 wait for CI and bot reviews (e.g. Copilot) with `gh pr checks --watch`, then run
-the `fix-pr` skill, which fixes valid comments, pushes, and drafts thread replies
-for the user to approve.
+the `fix-pr` skill, which fixes valid comments, pushes, and drafts replies for
+the user to approve.
 
-Two kinds of red are acceptable: a check that also fails on the base branch
-(prove it with a link to the failing base-branch run), and the human-approval
-Review Policy check.
+Say a PR can merge only when all of these hold, each checked, not assumed:
+
+- The PR is open and has no merge conflicts with its base.
+- Every check's latest run is green, except two acceptable reds: a check that
+  also fails on the base branch (prove it with a link to the failing
+  base-branch run), and the human-approval Review Policy check.
+- Every review thread and review-body finding is fixed, or has a reply the
+  user approved.
+- The PR description matches the final diff, and its Verification section
+  lists runs against the final commit.
+
+If `fix-pr` proposes splitting the PR, each piece must first show its problem
+on the base branch (a failing test or a reproduced run) before it carries a fix.
 
 ## 8. Close out
 
@@ -142,3 +152,10 @@ follow-up as a linked sub-issue, or linked issue if the tracker has no
 sub-issues. Show the drafts and write them to the tracker only after the user
 approves. If no tool can write to the tracker, put them in your summary for the
 user to paste. End with a 5-line summary.
+
+## Briefing subagents
+
+A subagent knows only its prompt. Give it the goal, the done condition, the
+files or docs to read, what you have already ruled out, and the exact output
+you want back. Keep the scope narrow. For a review, hand it the code, not your
+conclusion. Treat what comes back as claims to verify, not findings.
