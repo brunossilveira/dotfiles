@@ -46,6 +46,7 @@ describe how the pieces fit without changing their invocation policies.
 | Prevent a recurring agent mistake | [correct](.agents/skills/correct/SKILL.md) | Workflow |
 | Continue work in another agent or directory | [handoff](.agents/skills/handoff/SKILL.md) | Workflow |
 | Author shared skills or agent instructions | [skill-authoring](.claude/skills/skill-authoring/SKILL.md) | Guidance |
+| Run a worktree's services and tests in its own VM | [agent-vm](.pi/agent/skills/agent-vm/SKILL.md) | Guidance |
 
 Typical flow: `shaping` → `to-tickets` when needed → `work` for each ticket.
 Use `handoff` when the work needs to travel; session logs remain the archive.
