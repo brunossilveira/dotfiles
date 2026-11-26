@@ -1,6 +1,6 @@
 ---
 name: agent-vm
-description: This skill should be used when running a repository's tests, database tasks or service-backed scripts from a git worktree on a machine that has the `agent-vm` CLI, which gives each worktree its own disposable microVM with the repo's databases and dependencies already installed. Reach for it before starting a per-worktree Docker or compose stack, when tests need Postgres, Redis or other services, and when removing a worktree, since its VM must be removed too.
+description: This skill should be used when running a repository's tests, database tasks or service-backed scripts from a git worktree on a machine that has the `agent-vm` CLI, which gives each worktree its own disposable microVM with the repo's databases and dependencies already installed. Reach for it before starting a per-worktree Docker or compose stack, when tests need Postgres, Redis or other services, when a UI change needs proof in the real running app (browser tests, screenshots) rather than a scratch harness page, and when removing a worktree, since its VM must be removed too.
 ---
 
 # agent-vm
@@ -59,9 +59,15 @@ them, so run anything that talks to the database through `exec` too. Do not
 also start the repository's Docker or compose stack for the same worktree;
 that duplicates what the VM already provides and is what this setup replaces.
 
-Files a command writes inside the worktree (coverage, snapshots, generated
-code, lockfile changes) appear on the host immediately. Anything written
-elsewhere in the VM stays in the VM.
+Files a command writes inside the worktree (coverage, snapshots, screenshots,
+generated code, lockfile changes) appear on the host immediately. Anything
+written elsewhere in the VM stays in the VM.
+
+**Proving a UI change.** If the repo notes say its browser tests run in the
+VM, show the change in the real app that way: run a browser spec that signs in
+against the VM's database and saves screenshots into the worktree, then read
+the images. A component mounted on a scratch page with fixture data has no
+backend, login or persistence behind it, so it proves only that it renders.
 
 ## Lifecycle
 
