@@ -22,6 +22,7 @@ Write `--since` dates as `YYYY-MM-DD 00:00`. A bare date uses the current time o
 
 ### Pull requests
 
+- No stacked PRs. Branch every PR from the repo's default branch and target it. When work depends on an unmerged PR, wait for that PR to merge or ask me; don't base a new PR on its branch.
 - Never use unbounded values (tool-call IDs, session IDs, user IDs) as Datadog metric tags or attribute keys.
 - Before opening a PR, self-review the diff the way Copilot would: check for unbounded cardinality, race conditions, muted/skipped edge cases, duplicate prompt content, and missing fixture updates.
 
