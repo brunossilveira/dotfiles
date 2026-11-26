@@ -39,9 +39,10 @@ example passes.
 seconds). At vitest's default the workers exceed the VM's memory and get
 killed.
 
-Reload the API test schema when `next/api/db/structure.sql` has changed since
-the base was seeded, or when a spec fails on a missing table or column. Do it
-before blaming the change.
+Creating a VM reloads the API test schema when `next/api/db/structure.sql` or
+`db/schema.rb` differs from what its database was loaded from. Reload by hand
+after either changes during the session (a new migration, a rebase), or when a
+spec fails on a missing table or column, before blaming the change.
 
 The VM's environment points `AI_DATABASE_URL` at `gq_ai_development` and
 `REDIS_URL` at Redis database 2. The whole `next/ai` suite (about 3,400 tests)
@@ -60,9 +61,10 @@ as pre-existing, not as a regression from the change under test.
 
 - The base is keyed on `next/api/Gemfile.lock`, `next/web/pnpm-lock.yaml` and
   `next/ai/pnpm-lock.yaml`. A change to any of them triggers the lockfile
-  warning. Migrations do not, which is why the test schema can go stale.
+  warning. Schema changes do not; VM creation handles those.
 - Worktrees under the main checkout share the base's mount of the repo.
   Worktrees elsewhere get their own mount when their VM is created. Both work
   the same way from the caller's side.
 - Repo scripts that make scratch worktrees (the Codex review script among them)
-  remove them without `agent-vm rm`. Check `agent-vm gc` after using one.
+  remove them without `agent-vm rm`. Their VMs are deleted when the next VM is
+  created.

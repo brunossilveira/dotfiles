@@ -80,10 +80,11 @@ automatically through a hook; doing it by hand as well is harmless (it reports
 `no VM for …` and exits 1).
 
 Scripts and tools that make scratch worktrees (review scripts, bisect helpers)
-usually remove them with plain `git worktree remove`, which no hook sees. Their
-VMs stay running for as long as nobody notices. After running such a tool, run
-`agent-vm gc` and `agent-vm rm` each listed path the tool created. When writing
-such a script, have it call `agent-vm rm` next to `git worktree remove`.
+usually remove them with plain `git worktree remove`, which no hook sees.
+Creating any VM deletes the VMs whose worktree is gone, so such leftovers last
+only until the next one is made. When writing such a script, still have it
+call `agent-vm rm` next to `git worktree remove`, so the memory comes back at
+once.
 
 **Cleaning up.** `agent-vm gc` only lists. `agent-vm gc --yes` deletes every
 listed VM, including ones other sessions may have left; run it only when the
@@ -100,16 +101,17 @@ truth is the worktree on the host. Recreating one costs seconds.
   dependency lockfiles differ from the base's. Commands still work; the first
   run installs the difference over the network and is slower. Suggest
   `agent-vm base build` to the user if it keeps happening.
-- **Tests fail on a missing table or column**: the test database still has
-  the schema from when the base was seeded. Rebuilding the base only happens
-  when lockfiles change, so merged migrations accumulate. Reload the test
-  schema in this VM (the repo notes give the command) and rerun.
+- **Tests fail on a missing table or column**: the test database has an older
+  schema than the worktree. Repos whose setup supports it reload the schema
+  when a VM is created, but not when it changes afterwards, for example after
+  writing a migration or rebasing onto one. Reload it in this VM (the repo
+  notes give the command) and rerun.
 - **A test runner is killed** (exit code 137, `Killed`, or a worker that dies
   without output): the VM has a memory cap, and runners size their worker pools
   from the CPU count. Lower the worker count and rerun.
-- **The VM is stopped** (after a host reboot, or `agent-vm ls` shows a state
-  other than `running`): a stopped VM loses its mounts. Run `agent-vm new`,
-  which replaces it, then retry.
+- **`replacing …: it is stopped`** on stderr: the VM stopped (a host reboot,
+  for example) and lost its mounts, so `exec` replaced it with a fresh one
+  before running the command. Expected; state from earlier runs is gone.
 - **A command fails only in the VM**: compare against a passing run on the
   default branch in a fresh VM (`agent-vm rm` then `agent-vm exec -- …`)
   before blaming the change. State from an earlier run (database rows, caches)
