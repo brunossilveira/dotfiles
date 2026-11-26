@@ -12,7 +12,7 @@ normally with whatever tools are at hand, and send only the commands that need
 the services or the installed toolchain through the VM.
 
 Each VM is a copy-on-write branch of a frozen, pre-seeded **base** VM, so a new
-one is ready in a few seconds and starts with an empty test database already
+one is ready in about a second and starts with an empty test database already
 loaded. The worktree is mounted inside the VM at the **same absolute path**, so
 paths in test output, stack traces and generated files map one to one onto the
 host.
@@ -43,7 +43,7 @@ notes say the VM supports.
 - Runs in the VM that belongs to the worktree containing the current
   directory, **in the same directory**. `cd` on the host first; do not put
   `cd` inside the command.
-- Creates the VM on first use (a few seconds, plus any dependency installs the
+- Creates the VM on first use (about a second, plus any dependency installs the
   base lacks). No separate setup step is needed.
 - `-w <path>` targets another worktree. `AGENT_VM_TIMEOUT=2h` raises the
   per-command limit (default 60m).
@@ -97,7 +97,11 @@ listed VM, including ones other sessions may have left; run it only when the
 user asked for cleanup.
 
 VMs are disposable: their databases hold test data only, and the source of
-truth is the worktree on the host. Recreating one costs seconds.
+truth is the worktree on the host. Recreating one takes about a second, so
+treat a VM as short-lived: create it for a verification, remove it with the
+worktree. All VMs share one resource cap, at most half the host's memory and
+three quarters of its CPU, so several can run at once without starving the
+host, but each one running takes from the same budget.
 
 ## When something goes wrong
 
@@ -118,6 +122,13 @@ truth is the worktree on the host. Recreating one costs seconds.
 - **`replacing …: it is stopped`** on stderr: the VM stopped (a host reboot,
   for example) and lost its mounts, so `exec` replaced it with a fresh one
   before running the command. Expected; state from earlier runs is gone.
+- **`exec` dies with `connection closed` and the VM shows `stopped`**: all
+  VMs together hit their shared memory cap and the kernel stopped this one.
+  The cap protects the host; it is not a fault in the command. Check
+  `agent-vm ls` for other heavy VMs, then rerun (the next `exec` makes a fresh
+  VM). If it recurs, run less at once or lower the runner's worker count.
+- **`only … GB free …, and a VM needs … GB left`**: the host disk is too full
+  to start a VM. Tell the user; do not delete files to make room.
 - **A command fails only in the VM**: compare against a passing run on the
   default branch in a fresh VM (`agent-vm rm` then `agent-vm exec -- …`)
   before blaming the change. State from an earlier run (database rows, caches)

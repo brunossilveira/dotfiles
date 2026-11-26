@@ -93,9 +93,12 @@ as pre-existing, not as a regression from the change under test.
 
 ## Repo-specific behaviour
 
+- Every `node_modules` folder under `next/web` and `next/ai` lives in the VM.
+  On the host they are empty, so JavaScript tooling (tests, type checks,
+  lint) runs through `agent-vm exec`.
 - The base is keyed on `next/api/Gemfile.lock`, `next/web/pnpm-lock.yaml` and
   `next/ai/pnpm-lock.yaml`. A change to any of them triggers the lockfile
-  warning. Schema changes do not: creating a VM reloads both the test and the
+  warning, and creating the VM then runs the install, which takes longer. Schema changes do not: creating a VM reloads both the test and the
   seeded development database when the schema differs.
 - Worktrees under the main checkout share the base's mount of the repo.
   Worktrees elsewhere get their own mount when their VM is created. Both work
