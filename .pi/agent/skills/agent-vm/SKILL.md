@@ -79,6 +79,12 @@ longer exists. A leftover VM keeps holding memory. Some harnesses do this
 automatically through a hook; doing it by hand as well is harmless (it reports
 `no VM for …` and exits 1).
 
+Scripts and tools that make scratch worktrees (review scripts, bisect helpers)
+usually remove them with plain `git worktree remove`, which no hook sees. Their
+VMs stay running for as long as nobody notices. After running such a tool, run
+`agent-vm gc` and `agent-vm rm` each listed path the tool created. When writing
+such a script, have it call `agent-vm rm` next to `git worktree remove`.
+
 **Cleaning up.** `agent-vm gc` only lists. `agent-vm gc --yes` deletes every
 listed VM, including ones other sessions may have left; run it only when the
 user asked for cleanup.
@@ -94,6 +100,13 @@ truth is the worktree on the host. Recreating one costs seconds.
   dependency lockfiles differ from the base's. Commands still work; the first
   run installs the difference over the network and is slower. Suggest
   `agent-vm base build` to the user if it keeps happening.
+- **Tests fail on a missing table or column**: the test database still has
+  the schema from when the base was seeded. Rebuilding the base only happens
+  when lockfiles change, so merged migrations accumulate. Reload the test
+  schema in this VM (the repo notes give the command) and rerun.
+- **A test runner is killed** (exit code 137, `Killed`, or a worker that dies
+  without output): the VM has a memory cap, and runners size their worker pools
+  from the CPU count. Lower the worker count and rerun.
 - **The VM is stopped** (after a host reboot, or `agent-vm ls` shows a state
   other than `running`): a stopped VM loses its mounts. Run `agent-vm new`,
   which replaces it, then retry.
