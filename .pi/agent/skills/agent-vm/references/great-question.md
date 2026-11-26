@@ -85,6 +85,22 @@ no saved data, so it proves only that the components render. From `next/web`:
   change did not touch.
 - The app is reachable only inside the VM. To look at it, read the PNGs.
 
+Local E2E differs from CI in ways that fail specs a change did not touch:
+
+- CI sets `SEEDER_SYNC=1`; pass it too (`env SEEDER_SYNC=1 …`), or
+  `onboarding-flow` times out waiting for the seeder.
+- `participant-themes` has only `darwin` screenshot baselines, so on the VM
+  it fails and writes `*-linux.png` files into the worktree. Delete them; do
+  not commit them.
+- After a large run, the reseed in the global setup can fail on data that
+  run left behind. Recreate the VM (`agent-vm rm`, then rerun) rather than
+  debugging the seed.
+- CI retries failed specs twice and local runs do not. Before blaming a
+  change for a failure, rerun the spec without the change in a fresh VM.
+- When `playwright.config.ts` supports `E2E_SKIP_MARKETING=1`, set it for
+  specs other than `marketing-*`: the run is about a quarter faster and uses
+  about 1 GB less.
+
 ## Known failures that are not the VM
 
 The RPC error-path specs in `next/api` (8 of them) fail whenever Next runs
