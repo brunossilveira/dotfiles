@@ -47,3 +47,5 @@ alias vim="nvim"
 
 # Scratch pad
 alias scratch="~/.config/scripts/scratch.sh"
+
+[[ -d /mnt/storage/Projects ]] && alias work="cd /mnt/storage/Projects"
