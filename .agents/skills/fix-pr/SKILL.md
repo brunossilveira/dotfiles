@@ -52,4 +52,4 @@ Address every open review comment and failing check on the current branch's PR:
      mutation($id: ID!) { resolveReviewThread(input: {threadId: $id}) { thread { isResolved } } }'
    ```
 
-Report in at most 5 plain-English bullets.
+Report in a few short plain-English bullets.

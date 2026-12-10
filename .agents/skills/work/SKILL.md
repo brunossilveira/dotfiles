@@ -151,7 +151,7 @@ comment) with what changed, the decisions made, and any follow-ups, plus each
 follow-up as a linked sub-issue, or linked issue if the tracker has no
 sub-issues. Show the drafts and write them to the tracker only after the user
 approves. If no tool can write to the tracker, put them in your summary for the
-user to paste. End with a 5-line summary.
+user to paste. End with the Goal / Done / Next / Needs you status.
 
 ## Briefing subagents
 

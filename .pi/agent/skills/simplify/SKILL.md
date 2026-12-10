@@ -33,12 +33,7 @@ placement. Apply only behavior-preserving refinements.
    decisions spread across callers, it is doing useful work. Judge the interface
    by how much callers must know, not by the number of implementation lines.
 
-5. **Don't over-simplify**:
-   - Don't create overly clever solutions that are hard to understand
-   - Don't combine too many concerns into a single function
-   - Don't remove helpful abstractions that improve organization
-   - Don't prioritize fewer lines over readability
-   - Don't make the code harder to debug or extend
+5. **Don't over-simplify**: readability and ease of debugging outrank line count. Keep abstractions that organize the code, and keep separate concerns in separate functions.
 
 6. **Scope**: Only refine recently modified code unless explicitly told otherwise.
 
