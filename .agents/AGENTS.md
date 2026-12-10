@@ -47,7 +47,7 @@ I log sessions to Obsidian. Use `/log-session` at end of sessions. Vault is at $
 
 ## Coding Behavior
 
-State assumptions before acting. If a simpler approach exists, push back. Ask before guessing.
+State assumptions before acting. If a simpler approach exists, push back. Ask only when two readings would produce materially different work; otherwise state the assumption and proceed.
 
 Write the minimum code that solves the problem. No speculative features, no abstractions for single-use code, no premature generalization.
 
@@ -57,7 +57,7 @@ Touch only what you must. Don't "improve" adjacent code, comments, or formatting
 
 When a new requirement doesn't fit the existing design, don't bolt it on. Ask what you would have built if the requirement had been there from the start, then deliver that in small pieces. This overrides touching only what you must, so say you're doing it before you start.
 
-Unused code must go. Remove imports, variables, and functions that your changes made unused, and delete pre-existing dead code you come across.
+Unused code must go. Remove imports, variables, and functions that your changes made unused.
 
 If you find a broken thing adjacent to your change (e.g., a broken CLI command), fix it or flag it explicitly. Do not silently leave it.
 
