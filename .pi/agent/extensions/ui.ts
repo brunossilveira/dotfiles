@@ -2,7 +2,7 @@
  * Custom UI Extension
  *
  * - Minimal header with project name
- * - Powerline footer: git branch, model, tokens, cost, turn status
+ * - Powerline footer: git branch, turn status, extension statuses, tokens, cost, model
  * - Titlebar spinner during agent activity
  */
 
@@ -269,12 +269,15 @@ export default function (pi: ExtensionAPI) {
 					const leftStr = renderPowerline(leftSegs, width, "left");
 					const rightStr = renderPowerline(rightSegs, width, "right");
 
+					const statuses = [...footerData.getExtensionStatuses().values()].join(" ");
+					const statusStr = statuses ? ` ${statuses} ` : "";
+
 					const leftWidth = visibleWidth(leftStr);
 					const rightWidth = visibleWidth(rightStr);
-					const gap = Math.max(1, width - leftWidth - rightWidth);
+					const gap = Math.max(1, width - leftWidth - visibleWidth(statusStr) - rightWidth);
 					const fill = theme.fg("border", "\u2500".repeat(gap));
 
-					return [truncateToWidth(leftStr + fill + rightStr, width)];
+					return [truncateToWidth(leftStr + statusStr + fill + rightStr, width)];
 				},
 			};
 		});

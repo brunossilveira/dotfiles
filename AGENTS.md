@@ -67,6 +67,8 @@ Personal dotfiles repo. Config files are symlinked to `$HOME` via `link.sh`.
   `npm ci --prefix .pi/check --ignore-scripts` and run `npm --prefix .pi/check run check`: it typechecks
   the extensions against the pinned PI types, runs their unit tests, and loads every repo extension in
   the installed PI under an isolated agent dir with no provider credentials.
+  Tests for a top-level extension file go in `.pi/check/tests/`, not beside it: PI loads every top-level
+  `.ts` file in the extensions dir as an extension.
 - PI packages (`pi-subagents`, `pi-intercom`, `pi-mcp-adapter`, `pi-context-view`) are pinned in
   `install/pi.sh`, which `pi install`s them into the machine-local `~/.pi/agent/settings.json`. `pi-subagents`
   reads `.pi/agent/agents/*.md` and matches `model:` only by exact ID, so agent files name no model; pin a
