@@ -19,6 +19,11 @@ Personal dotfiles repo. Config files are symlinked to `$HOME` via `link.sh`.
   `~/.config/starship.toml` symlinks to. Edit the template, then re-set the theme to apply.
 - Skill dirs (`.claude/skills`, `.pi/agent/skills`, `.codex/skills`) are linked **per child**, not as
   one directory symlink, so Omarchy's own `omarchy`/`diagnose-crash` skill symlinks survive in place.
+- `.pi/agent/extensions` is linked per child for the same reason: Omarchy drops its own `omarchy`
+  extension package into `~/.pi/agent/extensions`. Where Omarchy's extensions overlap ours, Omarchy's
+  win: `web.ts` (same `web_search`/`web_fetch` tool names, and PI refuses to start on a duplicate tool)
+  and `ui.ts` (header and footer) are in `OSX_DIRECTORY_CHILDREN` in `link.sh` and are not linked on
+  Linux. Add a new extension there if Omarchy already provides the same thing.
 - Git credential helper is OS-specific: `config/gitconfig` includes `~/.gitconfig.os`, which
   `link.sh` points at `config/gitconfig.macos` (osxkeychain) or `config/gitconfig.linux`
   (`gh auth git-credential`). Put other OS-only git settings there, not in `config/gitconfig`.

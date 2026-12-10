@@ -108,20 +108,29 @@ OSX_DIRECTORIES_TO_LINK=(
 )
 
 # Directories whose immediate children get symlinked individually into an
-# existing target directory. Used for skill dirs so entries managed by others
-# (e.g. Omarchy's ~/.claude/skills/omarchy) survive alongside ours.
+# existing target directory. Used for skill and PI extension dirs so entries
+# managed by others (e.g. Omarchy's ~/.claude/skills/omarchy) survive alongside
+# ours and never land inside this repo.
 DIRECTORY_CHILDREN_TO_LINK=(
     ".claude/skills"
     ".pi/agent/skills"
+    ".pi/agent/extensions"
     # Symlink into .claude/skills — Claude Code and Codex share one skill set
     ".codex/skills"
+)
+
+# macOS-only children of DIRECTORY_CHILDREN_TO_LINK. Omarchy ships its own PI
+# web tools, header and footer, and PI refuses to start when two extensions
+# register the same tool name.
+OSX_DIRECTORY_CHILDREN=(
+    ".pi/agent/extensions/web.ts"
+    ".pi/agent/extensions/ui.ts"
 )
 
 # Directories to link as a single symlink (entire directory)
 DIRECTORY_SYMLINKS=(
     ".claude/commands"
     ".claude/hooks"
-    ".pi/agent/extensions"
     ".pi/agent/agents"
     ".codex/hooks"
     "config/opencode/commands"
@@ -330,6 +339,15 @@ link_directory() {
     done < <(find "$source_dir" -type f -print0)
 }
 
+child_linked_on_this_os() {
+    local child_relative="$1" osx_only
+    is_osx && return 0
+    for osx_only in "${OSX_DIRECTORY_CHILDREN[@]}"; do
+        [ "$osx_only" = "$child_relative" ] && return 1
+    done
+    return 0
+}
+
 link_directory_children() {
     local relative_path="$1"
     local source_dir="$DOTFILES_DIR/$relative_path"
@@ -347,7 +365,7 @@ link_directory_children() {
         current_link="$(readlink "$target")"
         case "$current_link" in
             "$source_dir"/*)
-                [ -e "$current_link" ] && continue
+                [ -e "$current_link" ] && child_linked_on_this_os "${current_link#"$DOTFILES_DIR"/}" && continue
                 if [ "$DRY_RUN" = true ]; then
                     log_dry_run "Would remove stale symlink: $target -> $current_link"
                 else
@@ -362,6 +380,7 @@ link_directory_children() {
     for child in "$source_dir"/*; do
         [ -e "$child" ] || continue
         local child_relative="${child#$DOTFILES_DIR/}"
+        child_linked_on_this_os "$child_relative" || continue
         local target="$(get_target_path "$child_relative")"
         create_symlink "$child" "$target" "$child_relative"
     done

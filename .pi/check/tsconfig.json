@@ -15,6 +15,5 @@
       "typebox/value": ["./node_modules/typebox/build/value/index.d.mts"]
     }
   },
-  "include": ["../agent/extensions/**/*.ts"],
-  "exclude": ["../agent/extensions/omarchy"]
+  "include": ["../agent/extensions/**/*.ts"]
 }

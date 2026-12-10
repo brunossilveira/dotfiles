@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { lstatSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
 import path from "node:path";
 import { test } from "node:test";
@@ -12,15 +12,11 @@ const pinnedVersion = JSON.parse(readFileSync(new URL("../package.json", import.
 	"@earendil-works/pi-coding-agent"
 ];
 
-function repoOwnedExtensions() {
-	return readdirSync(extensionsDir).filter((name) => !lstatSync(path.join(extensionsDir, name)).isSymbolicLink());
-}
-
 function isolatedAgentDir(t) {
 	const agentDir = mkdtempSync(path.join(tmpdir(), "pi-load-check-"));
 	t.after(() => rmSync(agentDir, { recursive: true, force: true }));
 	mkdirSync(path.join(agentDir, "extensions"));
-	for (const name of repoOwnedExtensions()) {
+	for (const name of readdirSync(extensionsDir)) {
 		symlinkSync(path.join(extensionsDir, name), path.join(agentDir, "extensions", name));
 	}
 	return agentDir;
