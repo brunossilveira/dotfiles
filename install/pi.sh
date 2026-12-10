@@ -3,21 +3,21 @@ set -Eeuo pipefail
 
 info() { echo "→ $1"; }
 
-info "Installing PI coding agent..."
+repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+pi_package="@earendil-works/pi-coding-agent"
+pi_version="$(jq -er --arg package "$pi_package" '.devDependencies[$package]' "$repo_root/.pi/check/package.json")"
 
-if command -v pi > /dev/null 2>&1; then
-  current_version=$(pi --version 2>/dev/null || echo "unknown")
-  info "PI already installed (v${current_version}), upgrading..."
-  pi update || echo "Warning: pi update failed, continuing..."
-else
-  npm install -g --ignore-scripts @earendil-works/pi-coding-agent
+info "Installing PI coding agent ${pi_version}..."
+
+if mise which pi > /dev/null 2>&1; then
+  mise use --global "pi@${pi_version}"
+elif [[ "$(pi --version 2> /dev/null || true)" != "$pi_version" ]]; then
+  npm install -g --ignore-scripts "${pi_package}@${pi_version}"
 fi
 
-# Verify installation
-if command -v pi > /dev/null 2>&1; then
-  info "PI $(pi --version) installed successfully"
-else
-  echo "Warning: PI installation failed. Install manually: npm install -g --ignore-scripts @earendil-works/pi-coding-agent"
+installed_version="$(pi --version)"
+if [[ "$installed_version" != "$pi_version" ]]; then
+  echo "PI ${pi_version} expected, found ${installed_version}" >&2
   exit 1
 fi
 
@@ -27,7 +27,7 @@ for package in \
   npm:pi-intercom@0.19.0 \
   npm:pi-mcp-adapter@7.0.1 \
   npm:pi-context-view@0.8.4; do
-  pi install "$package" || echo "Warning: pi install $package failed, continuing..."
+  pi install "$package"
 done
 
 # ~/.pi/agent/AGENTS.md is handled by link.sh — .pi/agent/AGENTS.md is a repo

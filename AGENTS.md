@@ -60,6 +60,13 @@ Personal dotfiles repo. Config files are symlinked to `$HOME` via `link.sh`.
     Never point `~/.config/opencode/plugins/shared-harness.js` at editable repository source or
     edit files under `~/.local/share/opencode/dotfiles-plugins/`. A pre-response hook previously
     crashed every prompt after an untested live edit; preserve this activation gate.
+- PI itself is pinned by the `@earendil-works/pi-coding-agent` version in `.pi/check/package.json`, and
+  `install/pi.sh` installs exactly that version (through mise where mise manages `pi`, npm otherwise).
+  PI loads extensions with types stripped, so an extension written against an older API loads cleanly
+  and then misbehaves. After editing an extension or bumping the pin, install the check tools with
+  `npm ci --prefix .pi/check --ignore-scripts` and run `npm --prefix .pi/check run check`: it typechecks
+  the extensions against the pinned PI types, runs their unit tests, and loads every repo extension in
+  the installed PI under an isolated agent dir with no provider credentials.
 - PI packages (`pi-subagents`, `pi-intercom`, `pi-mcp-adapter`, `pi-context-view`) are pinned in
   `install/pi.sh`, which `pi install`s them into the machine-local `~/.pi/agent/settings.json`. `pi-subagents`
   reads `.pi/agent/agents/*.md` and matches `model:` only by exact ID, so agent files name no model; pin a
