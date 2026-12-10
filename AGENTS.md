@@ -18,7 +18,7 @@ Personal dotfiles repo. Config files are symlinked to `$HOME` via `link.sh`.
   every `omarchy theme set` into `~/.local/state/omarchy/current/theme/starship.toml`, which
   `~/.config/starship.toml` symlinks to. Edit the template, then re-set the theme to apply.
 - Skill dirs (`.claude/skills`, `.pi/agent/skills`, `.codex/skills`) are linked **per child**, not as
-  one directory symlink, so Omarchy's own `omarchy`/`diagnose-crash` skill symlinks survive in place.
+  one directory symlink, so Omarchy's own `omarchy*` skill symlinks survive in place.
 - `.pi/agent/extensions` is linked per child for the same reason: Omarchy drops its own `omarchy`
   extension package into `~/.pi/agent/extensions`. Where Omarchy's extensions overlap ours, Omarchy's
   win: `web.ts` (same `web_search`/`web_fetch` tool names, and PI refuses to start on a duplicate tool)
@@ -99,4 +99,3 @@ Personal dotfiles repo. Config files are symlinked to `$HOME` via `link.sh`.
 - `.claude/settings.json` is tracked, but a git clean filter (`.gitattributes` + `[filter
   "claude-settings"]` in `config/gitconfig`) strips `model` and `modelSettings`, so `/model` and
   `/effort` choices never show as diffs and can't be committed from that file.
-- Tag directories (`tag-ruby/`, `tag-nvim/`, `tag-software/`) each have their own setup scripts.
