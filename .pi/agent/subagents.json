@@ -1,20 +1,30 @@
 {
   "agentOverridesByProvider": {
-    "amazon-bedrock": {
+    "anthropic": {
       "explore": {
-        "model": "amazon-bedrock/us.anthropic.claude-haiku-5-5"
+        "model": "anthropic/claude-haiku-5-5"
       },
       "reviewer": {
-        "model": "amazon-bedrock/us.openai.gpt-6.2-astra",
+        "model": "openai-codex/gpt-6.2-astra",
         "thinking": "high"
       }
     },
-    "vercel-ai-gateway": {
+    "openai-codex": {
       "explore": {
-        "model": "vercel-ai-gateway/anthropic/claude-haiku-5.5"
+        "model": "openai-codex/gpt-6-luna",
+        "thinking": "low"
       },
       "reviewer": {
-        "model": "vercel-ai-gateway/openai/gpt-6.2-astra",
+        "model": "anthropic/claude-opus-5-5",
+        "thinking": "high"
+      }
+    },
+    "google-ai-ultra": {
+      "explore": {
+        "model": "google-ai-ultra/gemini-3.5-flash-lite"
+      },
+      "reviewer": {
+        "model": "openai-codex/gpt-6.2-astra",
         "thinking": "high"
       }
     }

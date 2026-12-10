@@ -74,10 +74,17 @@ Personal dotfiles repo. Config files are symlinked to `$HOME` via `link.sh`.
   the installed PI under an isolated agent dir with no provider credentials.
   Tests for a top-level extension file go in `.pi/check/tests/`, not beside it: PI loads every top-level
   `.ts` file in the extensions dir as an extension.
+- PI runs on subscription plans only. `.pi/agent/extensions/subscription-only.ts` empties the model
+  list of every provider that is not signed in with an account and aborts any request to one, so API
+  keys and cloud credentials exported in the shell (`OPENAI_API_KEY`, `AI_GATEWAY_API_KEY`, AWS keys)
+  never bill a PI turn. Sign in per machine with `pi auth login <provider>` (`openai-codex`,
+  `anthropic`, `google-ai-ultra`); credentials stay in the untracked `~/.pi/agent/auth.json`. PI still
+  sends a request when a `before_provider_request` handler throws, so that handler aborts first.
 - PI packages (`pi-subagents`, `pi-intercom`, `pi-mcp-adapter`, `pi-context-view`) are pinned in
   `install/pi.sh`, which `pi install`s them into the machine-local `~/.pi/agent/settings.json`.
   Subagent role models are tracked in `.pi/agent/subagents.json`, keyed by the parent session's
-  provider (`agentOverridesByProvider`), so a child stays on the provider the session is on.
+  provider (`agentOverridesByProvider`). It names only subscription providers, and the reviewer
+  always runs on a different provider from the session that wrote the change.
   `install/pi.sh` writes that file over the whole `subagents` key of the machine-local settings:
   edit the tracked file and rerun the script, never the live key. `pi-subagents` matches `model:`
   only by exact ID, so agent files name no model, and a role or provider the file does not list
