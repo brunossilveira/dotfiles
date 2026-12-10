@@ -70,9 +70,13 @@ Personal dotfiles repo. Config files are symlinked to `$HOME` via `link.sh`.
   Tests for a top-level extension file go in `.pi/check/tests/`, not beside it: PI loads every top-level
   `.ts` file in the extensions dir as an extension.
 - PI packages (`pi-subagents`, `pi-intercom`, `pi-mcp-adapter`, `pi-context-view`) are pinned in
-  `install/pi.sh`, which `pi install`s them into the machine-local `~/.pi/agent/settings.json`. `pi-subagents`
-  reads `.pi/agent/agents/*.md` and matches `model:` only by exact ID, so agent files name no model; pin a
-  cheaper one per machine with `subagents.agentOverrides.<agent>.model` in that settings file.
+  `install/pi.sh`, which `pi install`s them into the machine-local `~/.pi/agent/settings.json`.
+  Subagent role models are tracked in `.pi/agent/subagents.json`, keyed by the parent session's
+  provider (`agentOverridesByProvider`), so a child stays on the provider the session is on.
+  `install/pi.sh` writes that file over the whole `subagents` key of the machine-local settings:
+  edit the tracked file and rerun the script, never the live key. `pi-subagents` matches `model:`
+  only by exact ID, so agent files name no model, and a role or provider the file does not list
+  inherits the parent session's model.
 - Codex follows *directory* symlinks but silently skips a symlinked `SKILL.md` — a skill's
   `SKILL.md` must be a real file or the skill vanishes with no error.
 - Codex refuses to run a non-managed hook until it is trusted — run `/hooks` inside Codex after

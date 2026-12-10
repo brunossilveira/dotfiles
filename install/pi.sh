@@ -30,5 +30,12 @@ for package in \
   pi install "$package"
 done
 
+info "Applying tracked subagent models..."
+settings="$HOME/.pi/agent/settings.json"
+merged_settings="$(mktemp "${settings}.XXXXXX")"
+trap 'rm -f "$merged_settings"' EXIT
+jq --slurpfile subagents "$repo_root/.pi/agent/subagents.json" '.subagents = $subagents[0]' "$settings" > "$merged_settings"
+mv "$merged_settings" "$settings"
+
 # ~/.pi/agent/AGENTS.md is handled by link.sh — .pi/agent/AGENTS.md is a repo
 # symlink to .agents/AGENTS.md, same as .codex/AGENTS.md.

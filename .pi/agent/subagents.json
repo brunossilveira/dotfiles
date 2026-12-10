@@ -1,0 +1,22 @@
+{
+  "agentOverridesByProvider": {
+    "amazon-bedrock": {
+      "explore": {
+        "model": "amazon-bedrock/us.anthropic.claude-haiku-5-5"
+      },
+      "reviewer": {
+        "model": "amazon-bedrock/us.openai.gpt-6.2-astra",
+        "thinking": "high"
+      }
+    },
+    "vercel-ai-gateway": {
+      "explore": {
+        "model": "vercel-ai-gateway/anthropic/claude-haiku-5.5"
+      },
+      "reviewer": {
+        "model": "vercel-ai-gateway/openai/gpt-6.2-astra",
+        "thinking": "high"
+      }
+    }
+  }
+}
