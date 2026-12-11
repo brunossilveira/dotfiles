@@ -11,7 +11,7 @@ set -x
 
 echo "=== Session Log Debug - $(date) ===" >> "$DEBUG_LOG"
 
-VAULT_DIR="${OBSIDIAN_VAULT_DIR:-/Volumes/NAS/bruno/vault}"
+VAULT_DIR="${OBSIDIAN_VAULT_DIR:-$([ -d /mnt/nas/First-Share/bruno/vault ] && echo /mnt/nas/First-Share/bruno/vault || echo /Volumes/NAS/bruno/vault)}"
 DATE_ONLY=$(date "+%Y-%m-%d")
 LOG_FILE="$VAULT_DIR/${DATE_ONLY}-work-log.md"
 TRANSCRIPT_DIR="$HOME/Documents/claude-transcripts"

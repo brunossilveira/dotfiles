@@ -11,9 +11,6 @@ source = "/Users/bruno/.codex/.tmp/bundled-marketplaces/openai-bundled"
 [shell_environment_policy]
 inherit = "core"
 
-[shell_environment_policy.set]
-OBSIDIAN_VAULT_DIR = "/Volumes/NAS/bruno/vault"
-
 [desktop]
 followUpQueueMode = "queue"
 
