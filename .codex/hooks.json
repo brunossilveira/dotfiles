@@ -34,6 +34,16 @@
             "timeout": 10
           }
         ]
+      },
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node /home/brunosilveira/.config/herdr-app/mods/revive/revive.mjs hook",
+            "timeout": 10
+          }
+        ]
       }
     ],
     "Stop": [
@@ -44,6 +54,18 @@
             "command": "python3 \"$HOME/.codex/hooks/verify-on-stop.py\"",
             "statusMessage": "Checking verification evidence",
             "timeout": 15
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node /home/brunosilveira/.config/herdr-app/mods/revive/revive.mjs hook",
+            "timeout": 3
           }
         ]
       }

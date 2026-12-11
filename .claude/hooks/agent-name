@@ -1,0 +1,36 @@
+#!/usr/bin/ruby --disable-gems
+# frozen_string_literal: true
+
+# UserPromptSubmit hook: hands Claude Code the name the Herdr agent-names mod
+# gave this session (github.com/jankeesvw/herdr-agent-names), as sessionTitle.
+# Claude Code then shows that name as its terminal title, also while it works,
+# in its prompt bar and in /resume.
+#
+# The mod writes ~/.local/state/agent-names/<session id>.json, {"name", "given"}:
+# its latest name and every name it gave before. This hook keeps the name it
+# handed over in <session id>.adopted. Once Claude Code carries one of the
+# mod's names, a title that is none of them was given with /rename, and the
+# hook leaves it.
+#
+# Sticks to the system Ruby and the standard library.
+
+require "json"
+
+payload = JSON.parse($stdin.read) rescue exit
+id = payload["session_id"].to_s
+exit unless id.match?(/\A[\w-]+\z/)
+
+dir = File.join(ENV["XDG_STATE_HOME"] || File.join(Dir.home, ".local", "state"), "agent-names")
+want = JSON.parse(File.read(File.join(dir, "#{id}.json"))) rescue exit
+name = want["name"].to_s
+exit if name.empty?
+
+shown = payload["session_title"].to_s
+exit if shown == name
+
+adopted = File.join(dir, "#{id}.adopted")
+handed = File.read(adopted) rescue nil
+exit if handed && !shown.empty? && shown != handed && !Array(want["given"]).include?(shown)
+
+File.write(adopted, name)
+puts JSON.generate(hookSpecificOutput: { hookEventName: "UserPromptSubmit", sessionTitle: name })
