@@ -21,14 +21,6 @@
         "hooks": [
           {
             "type": "command",
-            "command": "echo '💡 Reminder: Use /log-session at the end of this session to save a summary to your work notes.'"
-          }
-        ]
-      },
-      {
-        "hooks": [
-          {
-            "type": "command",
             "command": "node \"$HOME/.config/herdr-app/mods/revive/revive.mjs\" hook",
             "timeout": 10
           }
