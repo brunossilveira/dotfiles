@@ -121,10 +121,15 @@ DIRECTORY_CHILDREN_TO_LINK=(
 
 # macOS-only children of DIRECTORY_CHILDREN_TO_LINK. Omarchy ships its own PI
 # web tools, header and footer, and PI refuses to start when two extensions
-# register the same tool name.
+# register the same tool name. The gesso and hacktopus skills drive binaries that
+# are installed only on the Mac.
 OSX_DIRECTORY_CHILDREN=(
     ".pi/agent/extensions/web.ts"
     ".pi/agent/extensions/ui.ts"
+    ".claude/skills/gesso"
+    ".claude/skills/hacktopus"
+    ".codex/skills/gesso"
+    ".codex/skills/hacktopus"
 )
 
 # Directories to link as a single symlink (entire directory)
