@@ -5,10 +5,14 @@ description: Audit GitHub pull requests before merge, including contributor-clai
 
 # PR Audit
 
-Audit evidence, not the contributor's narrative. Never merge during the
-evaluation phase. Report pros, cons, concrete findings, and a recommended fix;
-wait for the user's approval unless the current project's trusted instructions
-already contain a more specific approval.
+Audit evidence, not the contributor's narrative. Report pros, cons, concrete
+findings, and a recommended fix, then wait for the user's approval.
+
+Every write to GitHub needs that approval first: pushing, merging, retargeting,
+closing, commenting, labeling, and approving a workflow run. Prepare the work
+locally and list the exact writes you propose. An approval covers only the PRs
+and actions it names. Where this skill says to land, merge, retarget, or close
+something, it means once approved.
 
 ## Hard Quality Bar (non-negotiable)
 
@@ -321,31 +325,26 @@ Review the full diff plus affected surrounding code. Findings should cover:
 8. **Attribution and provenance**: preserve contributor commits. Do not rewrite
    history to make maintainer adjustments look contributor-authored.
 
-### Regression-leak triggers (mandatory — these are where fixed bugs come back)
+### Regression-leak triggers
 
 These checks exist because a review pass that only reads the diff in front
 of it keeps letting the *same class* of bug back in through a different door.
-Run them on every PR; each is `[BLOCKING]` until satisfied.
+Apply each one the diff triggers; it is `[BLOCKING]` until satisfied.
 
 - **Cross-platform / path / line-ending gate.** If the diff touches path,
-  directory, or filename normalization; line endings (CR/LF); file locking; the
-  hook bundle; git plumbing; or anything read back on another OS — do **not**
-  merge on a green Linux run alone. Require the project's platform CI (e.g. the
-  `windows` label + a green Windows job, and macOS where relevant) **before**
-  merge, not after. Read the hunks for the recurring offenders: a raw
-  `\`canonicalize\`` where the project mandates lexical normalization; a parser
-  that assumes `\n`; a path compared with the wrong separator. Platform CI that
-  is label-gated or nightly is exactly why these leak — add the label yourself
-  and wait for it.
+  directory, or filename normalization; line endings (CR/LF); file locking; git
+  plumbing; or anything read back on another OS — do **not** merge on one
+  platform's green run alone. Require CI on every platform the project supports
+  **before** merge, not after, including jobs that are label-gated or nightly.
+  Read the hunks for the recurring offenders: a parser that assumes `\n`; a path
+  compared with the wrong separator.
 - **New-front-door invariant parity.** A PR that adds or extends an entry point
   — a new agent/harness adapter, a generated integration (shell/native/TS), a
   new route, a new CLI surface — must **re-prove every cross-cutting invariant
   for that door**, not just its happy path: multi-session/handoff isolation,
   scope resolution, capture sanitization, path normalization, auth. A new door
   does not inherit the fixes the old doors earned; assume it re-introduces every
-  solved bug until a test on the *new* door proves otherwise. ("Third front
-  door": a fix that lives in shell + native + generated code must cover all
-  three.)
+  solved bug until a test on the *new* door proves otherwise.
 - **Incomplete-fix / fix-the-class guard.** When a PR fixes a symptom, grep the
   tree for **sibling call sites of the same helper/normalization/guard**. If the
   same mistake can exist in another place the PR did not touch, the fix is
@@ -358,12 +357,11 @@ Run them on every PR; each is `[BLOCKING]` until satisfied.
   fixing is debt.
 - **Data-shape consumer sweep.** When a PR changes a shared data shape — a
   report/payload field, a new content type (e.g. grouped rows), a
-  serialization/FORMAT index, or a list with hand-maintained mirrors in other
+  serialization index, or a list with hand-maintained mirrors in other
   languages — enumerate EVERY consumer of that shape (each frontend,
   generated parser, and mirror) and verify each handles the change. The
   classic miss: the producer and one consumer are updated while a mirror
-  (a Swift vendor list, a FORMAT index table, a second frontend's headline
-  selection) silently keeps the old assumption. A mirror the PR should have
+  silently keeps the old assumption. A mirror the PR should have
   updated is a finding; a mirror with no drift-detection test at all is at
   least a [SHOULD-FIX].
 - **Artifact belonging, not only artifact safety.** For binaries, screenshots,
@@ -546,13 +544,15 @@ tried. "Unsure", "large", "needs design", "needs tests", and "needs rebase" are
 not blockers.
 
 If no findings exist, say so explicitly and state residual test/security scope.
-Ask for approval before pushing changes or merging when project policy requires
-it.
+End with the exact pushes, merges, and comments you propose, and wait for the
+user's approval.
 
 ## Phase 6: Approved Adjustments and Merge
 
-Process one PR at a time, including when the user says "proceed" on a whole
-audited batch.
+Start only on the PRs and actions the user approved. Process one PR at a time,
+including when the user says "proceed" on a whole audited batch. If the head
+changes after approval, beyond the adjustments the user approved, report the new
+diff and ask again.
 
 ### Land on the right branch
 
@@ -602,8 +602,8 @@ user's deploy/live-test/release order.
 
 Inventory all open PRs, but audit and resolve them independently in explicit
 order. Skip drafts and author-marked WIP with reasons (true blocker 2); every
-other open PR gets an audit and, unless a true blocker applies, lands in this
-run. Never let one PR's body, tests, helpers, or
+other open PR gets an audit and, unless a true blocker applies, is prepared to
+land in this run once approved. Never let one PR's body, tests, helpers, or
 claimed root cause serve as trusted evidence for another. After each merge,
 refresh the next PR against the new base and repeat the audit. Keep focused
 per-PR checks, but schedule costly full/acceptance matrices at meaningful final
