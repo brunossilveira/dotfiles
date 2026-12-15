@@ -15,7 +15,8 @@ Write `--since` dates as `YYYY-MM-DD 00:00`. A bare date uses the current time o
 
 ### Before committing
 
-- Run the full relevant test suite AND the typecheck for every package touched before every commit. Do not run only the new tests. This includes the Python suite in plugin repos and the AI-package typecheck in the monorepo.
+- Before each commit, run the tests and typecheck that cover the change.
+- Before pushing, run the full test suite and typecheck once for every package touched, on the final code. Do not run only the new tests. This includes the Python suite in plugin repos and the AI-package typecheck in the monorepo.
 - When adding a field to a type, grep for hand-built fixtures and test factories and update them too.
 - Stage files explicitly. Check `git status` before each commit so unrelated staged changes do not end up in the wrong commit.
 - Each commit message says why, what changed, and how you proved it works (the tests or checks you ran).
@@ -24,7 +25,6 @@ Write `--since` dates as `YYYY-MM-DD 00:00`. A bare date uses the current time o
 
 - No stacked PRs. Branch every PR from the repo's default branch and target it. When work depends on an unmerged PR, wait for that PR to merge or ask me; don't base a new PR on its branch.
 - Never use unbounded values (tool-call IDs, session IDs, user IDs) as Datadog metric tags or attribute keys.
-- Before opening a PR, self-review the diff the way Copilot would: check for unbounded cardinality, race conditions, muted/skipped edge cases, duplicate prompt content, and missing fixture updates.
 
 ## Verify, don't assume
 
@@ -97,13 +97,6 @@ Fix the first wrong decision, not where the symptom showed up. Ask whether the t
 
 When two fixes that share a premise have failed the same check, write the premise down and test it directly before trying a third.
 
-On multi-step tasks, checkpoint: summarize what's done, what's verified, what's left. Don't continue from a state you can't describe.
-
-Reframe vague tasks as verifiable goals before starting — a clear done-condition lets you loop independently instead of asking me to confirm:
-- "Add validation" → "Write tests for invalid inputs, then make them pass"
-- "Fix the bug" → "Write a test that reproduces it, then make it pass"
-- "Refactor X" → "Ensure tests pass before and after"
-
 These caution-biased rules are for non-trivial work. For one-liners and throwaway tasks, use judgment — don't let them over-fire.
 
 ## Autonomy
@@ -119,7 +112,6 @@ End any turn that reports on long-running or delegated work with a short status:
 - Parallelize by write surface, not by task. Run lanes concurrently only when their write surfaces are disjoint. Never parallelize migrations, same-table writes, or destructive commands without an explicit gate.
 - Don't build for one-shots. Keep a one-off inline; only extract a script or skill once the task actually recurs. Then do one unit by hand first and make the tool reproduce that unit.
 - Repeated self-agreement isn't verification. An agent re-confirming its own answer across rollouts is not approval — gate destructive or outward-facing actions on an independent recheck, and default to dry-run.
-- Compact at boundaries, not mid-debug. Compact after a milestone or phase transition, never during active debugging (you lose in-flight variable names and file paths). Continue a session for closely-coupled work; start fresh after a major phase change.
 - For high-assurance changes (risky migrations, auth/security), run two independent review passes with clean context and ship only if both pass.
 
 ## Memory

@@ -83,10 +83,10 @@ to the final verification phase.
 
 ## 5. Final verification
 
-After all edits, run the full local check suite: typecheck for every affected
-package, the Ruby, Python, and TS tests, lint, and diff coverage. This is
-the single final verification phase; do not duplicate it earlier. If a failure
-requires an edit, fix it and rerun the full suite before committing.
+After all edits, run the full local check suite once for every package touched:
+typecheck, tests, lint, and diff coverage. Commits before this point need only
+the checks that cover them. If a failure requires an edit, rerun the failing
+check until it passes, then the full suite once more on the final code.
 
 Then exercise the change the way a user would: run the real command, walk the
 flow in the running app, or read back the stored value. Tests show branch
@@ -94,7 +94,7 @@ behavior, not that the feature works. Report this check as passed, failed, or
 inconclusive; inconclusive or the wrong surface is not a pass.
 
 `done` means verified, not assumed — state anything that remains unverified.
-Commit only after final verification succeeds.
+Push only after final verification succeeds.
 
 ## 6. Adversarial review when warranted
 
@@ -113,6 +113,10 @@ When the gate matches, run:
 ```bash
 ~/.agents/skills/work/scripts/spawn-review.sh --focus "<one line: what this change is meant to do>"
 ```
+
+For a risky migration or an authorization or security change, run it a second
+time once the first review's findings are settled, and ship only if both passes
+are clean. Every other match gets one pass.
 
 Pass `--base BRANCH` for a non-default target. Wait for `DONE_FILE`, then read
 `REPORT_FILE`. A non-zero exit or empty report is a failed review; show the log.
