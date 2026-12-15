@@ -50,6 +50,8 @@ Personal dotfiles repo. Config files are symlinked to `$HOME` via `link.sh`.
     `~/.agents/skills` instead — which Claude does not read, so they don't list twice in Claude.
   - Hooks: `.claude/hooks/deny-rm-rf.jq` is canonical; `.codex/hooks/` symlinks to it. Both
     harnesses take the same payload and the same `hookSpecificOutput.permissionDecision` reply.
+    `verify-on-stop.py` is wired into Codex and OpenCode only, on purpose: Claude checks its own
+    work, so there the Stop hook added turns without finding bugs.
   - OpenCode: `config/opencode/AGENTS.md` and `commands` symlink to the shared sources.
     Skills are discovered natively from `~/.claude/skills` and `~/.agents/skills`; do not add
     another skill tree. Its `shared-harness` plugin reads PI's agent prompts and invokes the
