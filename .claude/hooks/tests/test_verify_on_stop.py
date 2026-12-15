@@ -178,6 +178,19 @@ class VerifyOnStopHookTest(unittest.TestCase):
 
         self.assertIsNone(self.stop("docs-session"))
 
+    def test_ignores_an_edit_in_the_hermes_scratch_cache(self):
+        scratch = Path.home() / ".hermes" / "cache" / "scratch" / "session"
+        self.run_hook({
+            "hook_event_name": "PostToolUse",
+            "session_id": "hermes-scratch",
+            "cwd": str(self.root),
+            "tool_name": "apply_patch",
+            "tool_input": {"command": f"*** Add File: {scratch}/watch.sh"},
+            "tool_response": {"exit_code": 0},
+        })
+
+        self.assertIsNone(self.stop("hermes-scratch"))
+
     def test_codex_ignores_a_patch_from_a_scratch_workspace(self):
         with tempfile.TemporaryDirectory() as scratch:
             Path(scratch, "pyproject.toml").touch()
