@@ -1,12 +1,12 @@
 ---
-name: video-storytelling
+name: video-making
 description: >-
-  Index of video making and storytelling guides, loaded on demand. This skill should be used when planning, directing, scripting or producing video (shot composition, cinematography, pacing, explainers, voiceover, motion graphics, AI video, image and audio generation, post-production), or when crafting a story: narrative structure, serialized hooks, brand and launch stories, worldbuilding.
+  Index of video making guides, loaded on demand. This skill should be used when planning, directing, scripting or producing video (shot composition, cinematography, pacing, explainers, voiceover, motion graphics, AI video, image and audio generation, post-production).
 ---
 
-# Video and storytelling
+# Video making
 
-Route a video or storytelling task to the right guide without loading the rest.
+Route a video task to the right guide without loading the rest.
 
 The library has no guide for still photography or for editing in a timeline editor (Premiere,
 DaVinci Resolve, Final Cut). Say so when a task needs one; the closest material is listed below.
@@ -58,13 +58,4 @@ run `git -C ~/.dotfiles submodule update --init` and retry.
 | AI presenters and avatars | `A/digital-humans` |
 | Coordinating several AI tools into one campaign | `A/ai-creative-director` |
 
-## Storytelling
-
-| Need | Path |
-|---|---|
-| Brand narrative, story structure, emotional connection | `A/brand-storytelling` |
-| Episode endings, serialized tension | `A/cliffhanger-craft` |
-| Interactive and branching story | `A/narrative-design` |
-| Fictional worlds, history, lore | `A/worldbuilding`; `A/lore-building` for ARGs and mystery |
-| Launch and announcement stories | `A/launch-storytelling` |
-| Pitches that move people to act | `A/pitch-narrative` |
+For story structure and narrative craft use the `storytelling` skill.
