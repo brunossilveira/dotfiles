@@ -39,3 +39,11 @@ run `git -C ~/.dotfiles submodule update --init` and retry.
 | Launch and release announcements | `A/launch-storytelling` |
 | Investor, sales and partnership pitches | `A/pitch-narrative` |
 | What to publish, for whom, on which channels | `A/content-strategy` |
+
+## Related skills
+
+| Need | Skill |
+|---|---|
+| Ranking in search | `seo` |
+| Sending email and staying out of spam | `email` |
+| Positioning, channels, campaigns | `marketing` |

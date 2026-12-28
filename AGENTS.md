@@ -49,11 +49,12 @@ Personal dotfiles repo. Config files are symlinked to `$HOME` via `link.sh`.
     (`link.sh` checks them out and links the directory to `~/.agents/skill-library`). No harness
     discovers skills there, so its hundreds of `SKILL.md` files cost no context. Router skills index
     the guides and read them on demand: one per domain (`game-design`, `unreal-engine`, `3d-art`,
-    `design-craft`, `copywriting`, `video-making`) and one per craft that serves several domains
-    (`storytelling`, `art-direction`, `color-theory`, `lighting`, `cinematography`, `typography`,
-    `animation`, `audio`, `image-generation`). A craft owns its guides and domain routers point to
-    the craft skill by name, so the craft triggers without its domain. To expose another guide, add
-    a row to a router; never copy or link a library skill into a discovered skills directory.
+    `design-craft`, `copywriting`, `video-making`, `marketing`) and one per craft that serves
+    several domains (`storytelling`, `art-direction`, `color-theory`, `lighting`, `cinematography`,
+    `typography`, `animation`, `audio`, `image-generation`, `seo`, `growth`, `analytics`, `pricing`,
+    `email`, `community`, `sales`). A craft owns its guides and domain routers point to the craft
+    skill by name, so the craft triggers without its domain. To expose another guide, add a row to a
+    router; never copy or link a library skill into a discovered skills directory.
     Update the libraries with `git submodule update --remote`, then check that every router path
     still resolves.
   - Slash commands: canonical file is `.agents/skills/<name>/SKILL.md`; `.claude/commands/<name>.md`

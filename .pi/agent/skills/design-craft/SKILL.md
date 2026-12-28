@@ -72,3 +72,6 @@ run `git -C ~/.dotfiles submodule update --init` and retry.
 | Motion and transitions | `animation` |
 | Taste, polish, visual style | `art-direction` |
 | Page and product copy | `copywriting` |
+| Product metrics and experiments | `analytics` |
+| Prices and plans | `pricing` |
+| Activation, retention, referrals | `growth` |
