@@ -1,7 +1,7 @@
 ---
 name: game-design
 description: >-
-  Index of game design guides, loaded on demand. This skill should be used when designing or tuning a game: core loops and fun mechanics, game feel and juice, combat, progression, puzzles, levels, onboarding, narrative and worldbuilding, game UI, audio, AI, a genre's structure (platformer, roguelike, RPG, shooter, tower defense, card, survival, visual novel, tabletop), or when building or prototyping a whole game.
+  Index of game design guides, loaded on demand. This skill should be used when designing or tuning a game: core loops and fun mechanics, game feel and juice, combat, progression, puzzles, levels, onboarding, narrative and worldbuilding, game UI, audio, AI, a genre's structure (platformer, roguelike, RPG, shooter, tower defense, card, survival, visual novel, tabletop), or when building, prototyping or publishing (Steam, itch.io) a whole game.
 ---
 
 # Game design
@@ -33,6 +33,8 @@ run `git -C ~/.dotfiles submodule update --init` and retry.
 | Throwaway prototype to test whether one mechanic is fun | `G/workflows/prototype-fast` |
 | Game jam entry against a deadline | `G/workflows/game-jam` |
 | Game design document (GDD), feature specs | `G/workflows/game-docs` |
+| Publish or update a game on Steam: Steamworks, SteamPipe depots, store page | `G/workflows/steam-publish` |
+| Publish or update a game on itch.io with butler | `G/workflows/itch-publish` |
 | Engine-specific work outside Unreal (Godot, Unity, three.js, Phaser, Bevy, Roblox and others) | `G/../router` (upstream router; lists every engine guide) |
 
 ## Mechanics and feel

@@ -47,8 +47,9 @@ Personal dotfiles repo. Config files are symlinked to `$HOME` via `link.sh`.
     `.codex/skills` symlinks the whole directory, so a new skill reaches Codex automatically.
   - Skill library: `.agents/skill-library/` holds third-party skill collections as git submodules
     (`link.sh` checks them out and links the directory to `~/.agents/skill-library`). No harness
-    discovers skills there, so its hundreds of `SKILL.md` files cost no context. Five router skills
-    (`game-design`, `unreal-engine`, `3d-art`, `design-craft`, `copywriting`) each index the guides
+    discovers skills there, so its hundreds of `SKILL.md` files cost no context. Six router skills
+    (`game-design`, `unreal-engine`, `3d-art`, `design-craft`, `copywriting`,
+    `video-storytelling`) each index the guides
     for one domain and read them on demand. To expose another guide, add a row to a router; never
     copy or link a library skill into a discovered skills directory. Update the libraries with
     `git submodule update --remote`, then check that every router path still resolves.
