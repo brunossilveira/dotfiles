@@ -1,0 +1,6 @@
+[submodule ".agents/skill-library/awesome-gamedev-agent-skills"]
+	path = .agents/skill-library/awesome-gamedev-agent-skills
+	url = https://github.com/gamedev-skills/awesome-gamedev-agent-skills.git
+[submodule ".agents/skill-library/skills-for-antigravity"]
+	path = .agents/skill-library/skills-for-antigravity
+	url = https://github.com/omer-metin/skills-for-antigravity.git

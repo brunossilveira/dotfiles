@@ -154,6 +154,9 @@ DIRECTORY_SYMLINKS=(
     ".agents/skills/no-comments"
     ".agents/skills/handoff"
     ".agents/skills/to-tickets"
+    # Third-party skill libraries (git submodules). Outside every harness's
+    # skill discovery path on purpose: router skills read from here on demand.
+    ".agents/skill-library"
 )
 
 log_info() {
@@ -514,6 +517,12 @@ if [ "$VERBOSE" = true ] || [ "$DRY_RUN" = true ]; then
     echo "Dotfiles directory: $DOTFILES_DIR"
     echo "Target directory: $TARGET_DIR"
     echo ""
+fi
+
+if [ "$DRY_RUN" = true ]; then
+    log_dry_run "Would check out the skill library submodules"
+else
+    git -C "$DOTFILES_DIR" submodule update --init
 fi
 
 log_info "Linking dotfiles..."
