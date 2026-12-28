@@ -1,7 +1,7 @@
 ---
 name: design-craft
 description: >-
-  Index of visual, web and product design guides, loaded on demand. This skill should be used when designing or critiquing an interface, website, landing page or product: UI and UX, design systems, typography, color, icons, motion, accessibility, branding and art direction, taste and polish, or product discovery, strategy and prioritization.
+  Index of interface, web and product design guides, loaded on demand. This skill should be used when designing or critiquing an interface, website, landing page or product: UI and UX, design systems, icons, accessibility, brand identity and positioning, or product discovery, strategy and prioritization.
 ---
 
 # Design craft
@@ -32,20 +32,13 @@ run `git -C ~/.dotfiles submodule update --init` and retry.
 | UI: layout, hierarchy, spacing, components | `A/ui-design` |
 | UX: flows, research, usability, information architecture | `A/ux-design` |
 | Tokens, component libraries, governance | `A/design-systems` |
-| Type choice, scale, pairing, readability | `A/typography` |
-| Palettes, contrast, color systems | `A/color-theory` |
 | Icons | `A/icon-design` |
-| Interface motion and transitions | `A/motion-design` |
-| Motion graphics, kinetic type | `A/motion-graphics` |
 | Inclusive design, WCAG | `A/accessibility-design` (design), `A/accessibility` (implementation) |
 
-## Art direction and brand
+## Brand
 
 | Need | Path |
 |---|---|
-| Judging quality, polish, what separates good from great | `A/taste-and-craft` |
-| Campaign concepts, creative briefs, big ideas | `A/creative-strategy` |
-| Directing AI image, video and audio tools into one coherent look | `A/ai-creative-director` |
 | Identity systems: logo, color, type, voice | `A/branding` |
 | Positioning and differentiation | `A/brand-positioning` |
 
@@ -70,4 +63,12 @@ run `git -C ~/.dotfiles submodule update --init` and retry.
 | Day-to-day product management | `A/product-management` |
 | Finding and measuring product-market fit | `A/product-market-fit` |
 
-For page and product copy use the `copywriting` skill.
+## Related skills
+
+| Need | Skill |
+|---|---|
+| Type | `typography` |
+| Color | `color-theory` |
+| Motion and transitions | `animation` |
+| Taste, polish, visual style | `art-direction` |
+| Page and product copy | `copywriting` |

@@ -1,7 +1,7 @@
 ---
 name: unreal-engine
 description: >-
-  Index of Unreal Engine 5 guides, loaded on demand. This skill should be used when working in an Unreal project (a .uproject, Blueprints, UE C++): gameplay code, Blueprints, Enhanced Input, behavior trees and StateTree, Niagara VFX, lighting, animation, materials and shaders, performance, packaging, or LLM-driven NPCs.
+  Index of Unreal Engine 5 guides, loaded on demand. This skill should be used when working in an Unreal project (a .uproject, Blueprints, UE C++): gameplay code, Blueprints, Enhanced Input, behavior trees and StateTree, Niagara VFX, materials and shaders, performance, packaging, or LLM-driven NPCs.
 ---
 
 # Unreal Engine
@@ -37,10 +37,10 @@ run `git -C ~/.dotfiles submodule update --init` and retry.
 | Niagara systems and emitters | `G/unreal/unreal-niagara`; add `A/vfx-realtime` for effect design |
 | Packaging, cooking, shipping builds | `G/unreal/unreal-packaging` |
 | LLM-driven NPCs in Unreal | `A/unreal-llm-integration` |
-| Lighting: GI, time of day, volumetrics | `A/lighting-design` |
-| Animation: blend trees, state machines, IK, root motion, retargeting | `A/animation-systems` |
+| Lighting | use the `lighting` skill |
+| Animation and rigging | use the `animation` skill |
 | Materials and shaders | `G/disciplines/shader-programming` (techniques, GLSL with HLSL equivalents), `A/shader-programming` |
 | Frame-rate problems | `G/disciplines/performance-optimization` |
 
 For game design questions use the `game-design` skill; for meshes, textures and other art assets
-use the `3d-art` skill.
+use the `3d-art` skill; for sound use the `audio` skill.

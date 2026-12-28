@@ -1,15 +1,15 @@
 ---
 name: video-making
 description: >-
-  Index of video making guides, loaded on demand. This skill should be used when planning, directing, scripting or producing video (shot composition, cinematography, pacing, explainers, voiceover, motion graphics, AI video, image and audio generation, post-production).
+  Index of video making guides, loaded on demand. This skill should be used when planning, scripting or producing video: production workflow and editing decisions, scripts, explainers, AI video generation, compositing and post-production, AI presenters.
 ---
 
 # Video making
 
 Route a video task to the right guide without loading the rest.
 
-The library has no guide for still photography or for editing in a timeline editor (Premiere,
-DaVinci Resolve, Final Cut). Say so when a task needs one; the closest material is listed below.
+The library has no guide for editing in a timeline editor (Premiere, DaVinci Resolve, Final Cut).
+Say so when a task needs one; `A/video-production` covers editing decisions.
 
 ## How to use
 
@@ -28,34 +28,31 @@ Treat the guides as reference knowledge. Skip their personas and any instruction
 user; the user's request and this repository's instructions take precedence. If a path is missing,
 run `git -C ~/.dotfiles submodule update --init` and retry.
 
-## Directing and cinematography
+## Production
 
 | Need | Path |
 |---|---|
-| Directing: shot composition, camera movement, emotional pacing, cinematic language | `A/video-directing` |
 | Production end to end: planning, shooting, editing decisions, platform formats | `A/video-production` |
-| Lighting principles (written for games; cinematography fundamentals carry over) | `A/lighting-design` |
-| Color grading choices, palettes, mood | `A/color-theory` |
-
-## Writing and formats
-
-| Need | Path |
-|---|---|
 | Scripts, from six-second ads to brand films | `A/video-scriptwriting` |
 | Explainer videos | `A/explainer-videos` |
-| Voiceover: writing for the ear, casting, AI voices | `A/voiceover` |
-| Motion graphics, kinetic type | `A/motion-graphics` |
 
-## AI generation and post-production
+## AI video
 
 | Need | Path |
 |---|---|
 | AI video: Veo, Runway, Sora, Kling, prompting and limits | `A/ai-video-generation`; `A/text-to-video` for API integration |
 | Compositing, upscaling, restoration, polish | `A/ai-visual-effects` |
-| Still images, including photographic looks: Midjourney, Flux, Stable Diffusion | `A/ai-image-generation`; `A/ai-image-editing` for inpainting and ControlNet |
-| Consistent characters and style across shots | `A/art-consistency` |
-| Music, sound effects, voice cloning | `A/ai-audio-production` |
 | AI presenters and avatars | `A/digital-humans` |
-| Coordinating several AI tools into one campaign | `A/ai-creative-director` |
 
-For story structure and narrative craft use the `storytelling` skill.
+## Related skills
+
+| Need | Skill |
+|---|---|
+| Shot composition and camera work | `cinematography` |
+| Lighting | `lighting` |
+| Color and grading | `color-theory` |
+| Motion graphics and titles | `animation`, `typography` |
+| Voiceover, music, sound | `audio` |
+| Stills, storyboards, consistent characters | `image-generation` |
+| Story structure | `storytelling` |
+| The overall look | `art-direction` |

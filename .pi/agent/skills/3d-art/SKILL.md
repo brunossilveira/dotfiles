@@ -1,12 +1,12 @@
 ---
 name: 3d-art
 description: >-
-  Index of 3D modeling and game art guides, loaded on demand. This skill should be used when modeling or designing 3D objects (buildings and environments, vehicles, weapons, props, characters, creatures), or for topology, UVs, textures, rigging, lighting, VFX, shaders, concept art, voxel or pixel art, and the art direction and visual consistency of a game.
+  Index of 3D modeling and asset guides, loaded on demand. This skill should be used when modeling or designing 3D objects (buildings and environments, vehicles, weapons, props, characters, creatures), or for topology, UVs, LODs, textures, VFX, shaders, voxel or pixel art.
 ---
 
 # 3D art
 
-Route a 3D modeling or game art task to the right guide without loading the rest.
+Route a 3D modeling or asset task to the right guide without loading the rest.
 
 ## How to use
 
@@ -36,27 +36,23 @@ run `git -C ~/.dotfiles submodule update --init` and retry.
 | Characters | `A/character-design` |
 | Creatures and monsters | `A/creature-design` |
 | Voxel models (MagicaVoxel) | `A/voxel-art` |
-| Concept art: ideation through production-ready sheets | `A/concept-art` |
 
-## Surfaces, motion and light
+## Surfaces and effects
 
 | Need | Path |
 |---|---|
 | PBR and hand-painted textures, Substance | `A/texture-art` |
-| Skeletons, weights, FK/IK, facial rigs | `A/rigging-animation` |
-| Runtime animation: blend trees, state machines, IK | `A/animation-systems` |
-| Real-time and baked lighting | `A/lighting-design` |
 | Particles and effects | `A/vfx-realtime` |
 | Shaders | `G/disciplines/shader-programming` (techniques), `A/shader-programming` (GLSL, HLSL, compute) |
-
-## Art direction
-
-| Need | Path |
-|---|---|
-| Turn "make it feel damp" style requests into lighting, materials, particles | `G/disciplines/game-visuals` |
-| Plan, generate or source, and validate a consistent set of game assets; style guides | `G/disciplines/create-game-assets` |
-| Keep style and characters consistent across AI-generated art | `A/art-consistency` |
-| Palettes, contrast, color scripting | `A/color-theory` |
-| AI asset pipelines: ComfyUI, Stable Diffusion, ControlNet | `A/ai-game-art-generation` |
 | Pixel art and sprites | `A/pixel-art` |
 | 3D on the web: three.js, React Three Fiber | `A/threejs-3d-graphics`, `A/3d-web-experience` |
+
+## Related skills
+
+| Need | Skill |
+|---|---|
+| Rigging and animation | `animation` |
+| Lighting a scene | `lighting` |
+| Palettes and color scripting | `color-theory` |
+| Visual style, style guides, consistency | `art-direction` |
+| AI-generated textures and assets | `image-generation` |

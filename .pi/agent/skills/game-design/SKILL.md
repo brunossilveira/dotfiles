@@ -1,7 +1,7 @@
 ---
 name: game-design
 description: >-
-  Index of game design guides, loaded on demand. This skill should be used when designing or tuning a game: core loops and fun mechanics, game feel and juice, combat, progression, puzzles, levels, onboarding, narrative and worldbuilding, game UI, audio, AI, a genre's structure (platformer, roguelike, RPG, shooter, tower defense, card, survival, visual novel, tabletop), or when building, prototyping or publishing (Steam, itch.io) a whole game.
+  Index of game design guides, loaded on demand. This skill should be used when designing or tuning a game: core loops and fun mechanics, game feel and juice, combat, progression, puzzles, levels, onboarding, game UI, game AI, a genre's structure (platformer, roguelike, RPG, shooter, tower defense, card, survival, visual novel, tabletop), or when building, prototyping or publishing (Steam, itch.io) a whole game.
 ---
 
 # Game design
@@ -62,12 +62,11 @@ run `git -C ~/.dotfiles submodule update --init` and retry.
 | Need | Path |
 |---|---|
 | Level design: flow, blockout, guiding the player | `A/level-design` (theory), `G/disciplines/level-design` (metrics and checks) |
-| Game narrative, branching story, player agency | `A/narrative-design` |
-| Fictional worlds, history, magic systems, lore | `A/worldbuilding`, `A/lore-building` for ARGs and mystery |
-| Branching dialogue in Ink, Yarn or JSON | `G/disciplines/dialogue-systems` |
+| Narrative, worlds, lore, dialogue | use the `storytelling` skill |
 | HUD, menus, diegetic UI | `A/game-ui-design` (design), `G/disciplines/game-ui-ux` (implementation across screens and devices) |
-| Sound and adaptive music | `A/game-audio` (design), `G/disciplines/audio-design` (mix and buses) |
-| The look of a game, art assets, 3D objects | use the `3d-art` skill |
+| Sound and music | use the `audio` skill |
+| The look of the game | use the `art-direction` skill |
+| Meshes, textures, 3D objects | use the `3d-art` skill |
 | Save and load | `G/disciplines/save-systems` |
 | Frame-rate problems | `G/disciplines/performance-optimization` |
 
