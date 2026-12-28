@@ -75,3 +75,5 @@ tags
 
 # Gesso review artifacts (see ~/code/gesso)
 .gesso/
+
+**/.claude/settings.local.json
