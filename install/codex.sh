@@ -23,3 +23,4 @@ info "Codex $(codex --version) ready"
 # Codex won't run a non-managed hook until it is trusted — review and approve
 # them once with the /hooks command inside Codex.
 info "Reminder: run /hooks inside Codex once to trust ~/.codex/hooks.json"
+info "Reminder: run 'codex mcp add cloudflare --url https://mcp.cloudflare.com/mcp' once and sign in"

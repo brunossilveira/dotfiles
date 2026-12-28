@@ -4,3 +4,6 @@
 [submodule ".agents/skill-library/skills-for-antigravity"]
 	path = .agents/skill-library/skills-for-antigravity
 	url = https://github.com/omer-metin/skills-for-antigravity.git
+[submodule ".agents/skill-library/cloudflare-skills"]
+	path = .agents/skill-library/cloudflare-skills
+	url = https://github.com/cloudflare/skills.git

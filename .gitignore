@@ -23,6 +23,7 @@
 !.agents/skills/no-comments/
 !.agents/skills/handoff/
 !.agents/skills/to-tickets/
+!.agents/skills/cloudflare/
 
 # Written by sweep-merged-worktrees.sh; names branches from private repos.
 .claude/hooks/sweep-merged-worktrees.log

@@ -5,6 +5,14 @@
     "~/.pi/memory/MEMORY.md",
     ".pi/memory/MEMORY.md"
   ],
+  "mcp": {
+    "servers": {
+      "cloudflare": {
+        "type": "remote",
+        "url": "https://mcp.cloudflare.com/mcp"
+      }
+    }
+  },
   "agents": {
     "reviewer": { "mode": "subagent" },
     "debugger": { "mode": "subagent" }

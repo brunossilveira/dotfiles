@@ -68,6 +68,7 @@ DOTFILES_TO_LINK=(
     # PI agent configuration
     ".pi/agent/APPEND_SYSTEM.md"
     ".pi/agent/AGENTS.md"
+    ".pi/agent/mcp.json"
 
     # Codex CLI configuration
     ".codex/AGENTS.md"
@@ -154,6 +155,8 @@ DIRECTORY_SYMLINKS=(
     ".agents/skills/no-comments"
     ".agents/skills/handoff"
     ".agents/skills/to-tickets"
+    # Claude gets these guides from the cloudflare plugin in .claude/settings.json
+    ".agents/skills/cloudflare"
     # Third-party skill libraries (git submodules). Outside every harness's
     # skill discovery path on purpose: router skills read from here on demand.
     ".agents/skill-library"

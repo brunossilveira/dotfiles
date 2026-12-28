@@ -55,6 +55,11 @@ Personal dotfiles repo. Config files are symlinked to `$HOME` via `link.sh`.
     `email`, `community`, `sales`). A craft owns its guides and domain routers point to the craft
     skill by name, so the craft triggers without its domain. To expose another guide, add a row to a
     router; never copy or link a library skill into a discovered skills directory.
+    Exception: the `cloudflare` router is in `.agents/skills/`, not `.claude/skills/`, because Claude
+    installs the same repo as a plugin (`cloudflare@cloudflare` in `.claude/settings.json`), which
+    also brings the Cloudflare MCP server. The others register that server separately: PI in
+    `.pi/agent/mcp.json`, OpenCode in `config/opencode/opencode.json`, and Codex per machine with
+    `codex mcp add`, because its config is untracked. Each one needs its own sign-in per machine.
     Update the libraries with `git submodule update --remote`, then check that every router path
     still resolves.
   - Slash commands: canonical file is `.agents/skills/<name>/SKILL.md`; `.claude/commands/<name>.md`
