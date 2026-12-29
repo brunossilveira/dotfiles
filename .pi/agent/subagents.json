@@ -1,0 +1,32 @@
+{
+  "agentOverridesByProvider": {
+    "anthropic": {
+      "explore": {
+        "model": "anthropic/claude-haiku-5-5"
+      },
+      "reviewer": {
+        "model": "openai-codex/gpt-6.2-astra",
+        "thinking": "high"
+      }
+    },
+    "openai-codex": {
+      "explore": {
+        "model": "openai-codex/gpt-6-luna",
+        "thinking": "low"
+      },
+      "reviewer": {
+        "model": "anthropic/claude-opus-5-5",
+        "thinking": "high"
+      }
+    },
+    "google-ai-ultra": {
+      "explore": {
+        "model": "google-ai-ultra/gemini-3.5-flash-lite"
+      },
+      "reviewer": {
+        "model": "openai-codex/gpt-6.2-astra",
+        "thinking": "high"
+      }
+    }
+  }
+}

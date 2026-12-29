@@ -11,6 +11,8 @@ alias grep="egrep --color=auto"
 
 # Git
 alias gd="git diff"
+alias gco="git checkout"
+alias gst="git status"
 
 # Grep with grouped output like Ack
 alias gg="git g"
@@ -20,7 +22,7 @@ alias ga="git add"
 alias gai="git add --interactive"
 alias gcp="git rev-parse HEAD | xargs echo -n | pbcopy"
 alias gpr="gh pr create"
-alias most-commited="{ git log --pretty='' --name-only --after="1 year" & git log --pretty='' --name-only --after="3 month" & git log --pretty='' --name-only --after="1 month"; } | sort | uniq -c | sort -n"
+alias most-commited="{ git log --pretty='' --name-only --after=\"1 year\" & git log --pretty='' --name-only --after=\"3 month\" & git log --pretty='' --name-only --after=\"1 month\"; } | sort | uniq -c | sort -n"
 
 # Heroku
 alias h=heroku
@@ -28,24 +30,22 @@ alias hcs="heroku run rails console -a gq-staging -e DD_LOG_LEVEL=ERROR"
 alias hcp="heroku run rails console -a gq-prod -e DD_LOG_LEVEL=ERROR"
 
 # Ruby
-alias test="be rails test"
-alias migrate="be rake db:migrate db:test:prepare"
-alias rollback="be rake db:rollback"
-alias remigrate="migrate && rake db:rollback && migrate"
-alias rrg="be rake routes | grep"
-alias db-reset="DISABLE_DATABASE_ENVIRONMENT_CHECK=1 be rake db:drop db:create db:migrate db:test:prepare"
 alias f=start_foreman_on_unused_port
 alias unfuck-gemfile="git checkout HEAD -- Gemfile.lock"
 
-# Bundler
-alias be="bundle exec"
 alias tagit='/usr/local/bin/ctags -R'
 
 # Claude Code
 alias cw="claude --worktree"
+alias claude-virgin='claude --setting-sources project --mcp-config <(jq "{mcpServers}" ~/.claude.json)'
+
+# PI
+alias pi-pstack="pi --skill ~/Work/tools/pstack/pstack/skills"
 
 # Typos
 alias vim="nvim"
 
 # Scratch pad
 alias scratch="~/.config/scripts/scratch.sh"
+
+[[ -d /mnt/storage/Projects ]] && alias work="cd /mnt/storage/Projects"

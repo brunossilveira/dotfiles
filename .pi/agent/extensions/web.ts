@@ -9,7 +9,7 @@
  */
 
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
-import { Type } from "@sinclair/typebox";
+import { Type } from "typebox";
 
 const MAX_CONTENT_LENGTH = 30000;
 const JINA_SEARCH_URL = "https://s.jina.ai/";
@@ -18,6 +18,10 @@ const JINA_READER_URL = "https://r.jina.ai/";
 function truncate(text: string, max: number): string {
 	if (text.length <= max) return text;
 	return text.slice(0, max) + "\n\n[... truncated]";
+}
+
+function textResult(text: string) {
+	return { content: [{ type: "text" as const, text }], details: undefined };
 }
 
 export default function (pi: ExtensionAPI) {
@@ -56,7 +60,7 @@ export default function (pi: ExtensionAPI) {
 				const data = (await response.json()) as { data?: Array<{ title: string; url: string; description: string; content?: string }> };
 
 				if (!data.data || data.data.length === 0) {
-					return { content: [{ type: "text", text: `No results found for: ${query}` }] };
+					return textResult(`No results found for: ${query}`);
 				}
 
 				const results = data.data.slice(0, numResults);
@@ -64,15 +68,10 @@ export default function (pi: ExtensionAPI) {
 					.map((r, i) => `${i + 1}. **${r.title}**\n   ${r.url}\n   ${r.description || ""}`)
 					.join("\n\n");
 
-				return {
-					content: [{ type: "text", text: `Search results for: ${query}\n\n${formatted}` }],
-				};
+				return textResult(`Search results for: ${query}\n\n${formatted}`);
 			} catch (error: any) {
 				if (error.name === "AbortError") throw error;
-				return {
-					content: [{ type: "text", text: `Search error: ${error.message}` }],
-					isError: true,
-				};
+				return { ...textResult(`Search error: ${error.message}`), isError: true };
 			}
 		},
 	});
@@ -109,18 +108,13 @@ export default function (pi: ExtensionAPI) {
 				const text = await response.text();
 
 				if (!text.trim()) {
-					return { content: [{ type: "text", text: `No content found at: ${url}` }] };
+					return textResult(`No content found at: ${url}`);
 				}
 
-				return {
-					content: [{ type: "text", text: truncate(text.trim(), MAX_CONTENT_LENGTH) }],
-				};
+				return textResult(truncate(text.trim(), MAX_CONTENT_LENGTH));
 			} catch (error: any) {
 				if (error.name === "AbortError") throw error;
-				return {
-					content: [{ type: "text", text: `Fetch error: ${error.message}` }],
-					isError: true,
-				};
+				return { ...textResult(`Fetch error: ${error.message}`), isError: true };
 			}
 		},
 	});

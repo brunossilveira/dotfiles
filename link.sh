@@ -72,6 +72,11 @@ DOTFILES_TO_LINK=(
     # Codex CLI configuration
     ".codex/AGENTS.md"
     ".codex/hooks.json"
+
+    # OpenCode configuration (shared instructions and commands stay symlinked)
+    "config/opencode/opencode.json"
+    "config/opencode/cli.json"
+    "config/opencode/AGENTS.md"
 )
 
 # macOS-only files. On Linux (Omarchy) the shell is bash, the terminal config is
@@ -86,6 +91,7 @@ OSX_DOTFILES_TO_LINK=(
 # Linux-only files (see OSX_DOTFILES_TO_LINK)
 LINUX_DOTFILES_TO_LINK=(
     "config/gitconfig.linux"
+    "config/starship.toml.tpl"
 )
 
 # Directories to link recursively (individual files get symlinked)
@@ -102,22 +108,37 @@ OSX_DIRECTORIES_TO_LINK=(
 )
 
 # Directories whose immediate children get symlinked individually into an
-# existing target directory. Used for skill dirs so entries managed by others
-# (e.g. Omarchy's ~/.claude/skills/omarchy) survive alongside ours.
+# existing target directory. Used for skill and PI extension dirs so entries
+# managed by others (e.g. Omarchy's ~/.claude/skills/omarchy) survive alongside
+# ours and never land inside this repo.
 DIRECTORY_CHILDREN_TO_LINK=(
     ".claude/skills"
     ".pi/agent/skills"
+    ".pi/agent/extensions"
     # Symlink into .claude/skills — Claude Code and Codex share one skill set
     ".codex/skills"
+)
+
+# macOS-only children of DIRECTORY_CHILDREN_TO_LINK. Omarchy ships its own PI
+# web tools, header and footer, and PI refuses to start when two extensions
+# register the same tool name. The gesso and hacktopus skills drive binaries that
+# are installed only on the Mac.
+OSX_DIRECTORY_CHILDREN=(
+    ".pi/agent/extensions/web.ts"
+    ".pi/agent/extensions/ui.ts"
+    ".claude/skills/gesso"
+    ".claude/skills/hacktopus"
+    ".codex/skills/gesso"
+    ".codex/skills/hacktopus"
 )
 
 # Directories to link as a single symlink (entire directory)
 DIRECTORY_SYMLINKS=(
     ".claude/commands"
     ".claude/hooks"
-    ".pi/agent/extensions"
     ".pi/agent/agents"
     ".codex/hooks"
+    "config/opencode/commands"
     # .claude/commands re-exposed as skills. Codex dropped custom prompts, and
     # ~/.agents/skills is read by Codex but not by Claude, so these reach Codex
     # without showing up twice in Claude. Linked per skill to leave any
@@ -127,6 +148,15 @@ DIRECTORY_SYMLINKS=(
     ".agents/skills/open-pr"
     ".agents/skills/work"
     ".agents/skills/quick-win"
+    ".agents/skills/fix-pr"
+    ".agents/skills/correct"
+    ".agents/skills/blast-radius"
+    ".agents/skills/no-comments"
+    ".agents/skills/handoff"
+    ".agents/skills/to-tickets"
+    # Third-party skill libraries (git submodules). Outside every harness's
+    # skill discovery path on purpose: router skills read from here on demand.
+    ".agents/skill-library"
 )
 
 log_info() {
@@ -170,6 +200,9 @@ get_target_path() {
             # Neovim config goes to ~/.config/nvim/
             echo "$TARGET_DIR/.${relative_path}"
             ;;
+        config/opencode/*)
+            echo "$TARGET_DIR/.${relative_path}"
+            ;;
         config/scripts/*)
             # Scripts go to ~/.config/scripts/
             echo "$TARGET_DIR/.${relative_path}"
@@ -188,6 +221,10 @@ get_target_path() {
         config/gitconfig.macos|config/gitconfig.linux)
             # Both land on the same path; ~/.gitconfig includes it
             echo "$TARGET_DIR/.gitconfig.os"
+            ;;
+        config/starship.toml.tpl)
+            # Omarchy renders user templates from here on each theme change
+            echo "$TARGET_DIR/.config/omarchy/themed/starship.toml.tpl"
             ;;
         config/gitignore)
             echo "$TARGET_DIR/.gitignore"
@@ -310,6 +347,15 @@ link_directory() {
     done < <(find "$source_dir" -type f -print0)
 }
 
+child_linked_on_this_os() {
+    local child_relative="$1" osx_only
+    is_osx && return 0
+    for osx_only in "${OSX_DIRECTORY_CHILDREN[@]}"; do
+        [ "$osx_only" = "$child_relative" ] && return 1
+    done
+    return 0
+}
+
 link_directory_children() {
     local relative_path="$1"
     local source_dir="$DOTFILES_DIR/$relative_path"
@@ -321,10 +367,28 @@ link_directory_children() {
 
     log_verbose "Linking children of directory: $relative_path"
 
+    local target current_link
+    for target in "$TARGET_DIR/$relative_path"/*; do
+        [ -L "$target" ] || continue
+        current_link="$(readlink "$target")"
+        case "$current_link" in
+            "$source_dir"/*)
+                [ -e "$current_link" ] && child_linked_on_this_os "${current_link#"$DOTFILES_DIR"/}" && continue
+                if [ "$DRY_RUN" = true ]; then
+                    log_dry_run "Would remove stale symlink: $target -> $current_link"
+                else
+                    rm "$target"
+                    log_verbose "Removed stale symlink: $target"
+                fi
+                ;;
+        esac
+    done
+
     local child
     for child in "$source_dir"/*; do
         [ -e "$child" ] || continue
         local child_relative="${child#$DOTFILES_DIR/}"
+        child_linked_on_this_os "$child_relative" || continue
         local target="$(get_target_path "$child_relative")"
         create_symlink "$child" "$target" "$child_relative"
     done
@@ -419,6 +483,30 @@ setup_secrets() {
     fi
 }
 
+setup_bash_aliases() {
+    uses_bash || return 0
+
+    local bashrc="$TARGET_DIR/.bashrc"
+    local source_line='[[ -r ~/.alias ]] && source ~/.alias'
+    if [ -f "$bashrc" ] && grep -Fqx "$source_line" "$bashrc"; then
+        log_verbose "Aliases already sourced in $bashrc"
+    elif [ "$DRY_RUN" = true ]; then
+        log_dry_run "Would append alias source line to $bashrc"
+    else
+        printf '\n# Dotfiles aliases\n%s\n' "$source_line" >> "$bashrc"
+        log_info "Added alias source line to $bashrc"
+    fi
+}
+
+# Starship (Omarchy's bash prompt) reads the copy Omarchy renders from
+# config/starship.toml.tpl, so it follows the current theme's colors.
+link_starship_config() {
+    is_osx && return 0
+
+    create_symlink "$TARGET_DIR/.local/state/omarchy/current/theme/starship.toml" \
+        "$TARGET_DIR/.config/starship.toml" "starship.toml (rendered by Omarchy)"
+}
+
 # Main execution
 if [ "$DRY_RUN" = true ]; then
     echo "=== DRY RUN MODE - No changes will be made ==="
@@ -429,6 +517,12 @@ if [ "$VERBOSE" = true ] || [ "$DRY_RUN" = true ]; then
     echo "Dotfiles directory: $DOTFILES_DIR"
     echo "Target directory: $TARGET_DIR"
     echo ""
+fi
+
+if [ "$DRY_RUN" = true ]; then
+    log_dry_run "Would check out the skill library submodules"
+else
+    git -C "$DOTFILES_DIR" submodule update --init
 fi
 
 log_info "Linking dotfiles..."
@@ -463,6 +557,15 @@ for dir in "${DIRECTORY_SYMLINKS[@]}"; do
 done
 
 setup_secrets
+setup_bash_aliases
+link_starship_config
+
+# Never link editable plugin source into the running OpenCode service.
+if [ "$DRY_RUN" = true ]; then
+    log_dry_run "Would validate and activate an isolated OpenCode plugin release"
+else
+    node "$DOTFILES_DIR/config/opencode/deploy-plugin.mjs"
+fi
 
 echo ""
 if [ "$DRY_RUN" = true ]; then

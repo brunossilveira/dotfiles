@@ -1,3 +1,6 @@
+# Codex writes machine-local state here; each machine keeps its own (see AGENTS.md).
+.codex/config.toml
+
 # Codex materializes its bundled skills into $CODEX_HOME/skills/.system, which
 # resolves here through .codex/skills -> .claude/skills. Codex owns them.
 .claude/skills/.system/
@@ -14,3 +17,12 @@
 !.agents/skills/open-pr/
 !.agents/skills/work/
 !.agents/skills/quick-win/
+!.agents/skills/fix-pr/
+!.agents/skills/correct/
+!.agents/skills/blast-radius/
+!.agents/skills/no-comments/
+!.agents/skills/handoff/
+!.agents/skills/to-tickets/
+
+# Written by sweep-merged-worktrees.sh; names branches from private repos.
+.claude/hooks/sweep-merged-worktrees.log

@@ -27,10 +27,11 @@
     ],
     "SessionStart": [
       {
+        "matcher": "",
         "hooks": [
           {
             "type": "command",
-            "command": "echo '💡 Reminder: Use /log-session at the end of this session to save a summary to your work notes.'",
+            "command": "node /home/brunosilveira/.config/herdr-app/mods/revive/revive.mjs hook",
             "timeout": 10
           }
         ]
@@ -44,6 +45,18 @@
             "command": "python3 \"$HOME/.codex/hooks/verify-on-stop.py\"",
             "statusMessage": "Checking verification evidence",
             "timeout": 15
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node /home/brunosilveira/.config/herdr-app/mods/revive/revive.mjs hook",
+            "timeout": 3
           }
         ]
       }

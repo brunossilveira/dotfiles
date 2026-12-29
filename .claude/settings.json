@@ -1,11 +1,9 @@
 {
-  "env": {
-    "OBSIDIAN_VAULT_DIR": "/Volumes/NAS/bruno/vault"
-  },
   "attribution": {
-    "commit": ""
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
   },
-  "model": "opus",
   "hooks": {
     "PreToolUse": [
       {
@@ -23,19 +21,30 @@
         "hooks": [
           {
             "type": "command",
-            "command": "echo '💡 Reminder: Use /log-session at the end of this session to save a summary to your work notes.'"
+            "command": "node \"$HOME/.config/herdr-app/mods/revive/revive.mjs\" hook",
+            "timeout": 10
           }
         ]
       }
     ],
-    "Stop": [
+    "UserPromptSubmit": [
       {
-        "matcher": "",
         "hooks": [
           {
             "type": "command",
-            "command": "python3 $HOME/.claude/hooks/verify-on-stop.py",
-            "timeout": 15
+            "command": "/usr/bin/ruby --disable-gems \"$HOME/.claude/hooks/agent-name\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$HOME/.config/herdr-app/mods/revive/revive.mjs\" hook",
+            "timeout": 10
           }
         ]
       }
@@ -48,9 +57,17 @@
   "enabledPlugins": {
     "swift-lsp@claude-plugins-official": true,
     "ruby-lsp@claude-plugins-official": true,
+    "great-questions@great-questions-local": true,
+    "rust-analyzer-lsp@claude-plugins-official": true,
     "lexy@lexy-app": true
   },
   "extraKnownMarketplaces": {
+    "great-questions-local": {
+      "source": {
+        "source": "directory",
+        "path": "/home/brunosilveira/.local/share/Great Questions/plugin"
+      }
+    },
     "lexy-app": {
       "source": {
         "source": "directory",
@@ -76,5 +93,28 @@
   "skipWorkflowUsageWarning": true,
   "verbose": false,
   "inputNeededNotifEnabled": true,
-  "agentPushNotifEnabled": true
+  "agentPushNotifEnabled": true,
+  "autoMode": {
+    "soft_deny": [
+      "$defaults",
+      "Bash(cat:install/secrets.sh)",
+      "Bash(rm:install/secrets.sh)"
+    ],
+    "environment": [
+      "### Org-wide",
+      "**Organization**: none found (personal/hobby dotfiles repo, no org signals)",
+      "**Cloud provider(s)**: AWS (aws CLI used in shell history)",
+      "**Repository visibility**: PUBLIC — brunossilveira/dotfiles (github.com)",
+      "**Secrets management**: repo contains install/secrets.sh (sensitive-looking path — treat as credential material, never expose or upload)",
+      "**Default / protected branches**: master (default branch); no branch protection rules or rulesets listed via gh for this public repo",
+      "**Network posture**: outbound fetches seen to r.jina.ai and s.jina.ai only",
+      "**Host containment**: no evidence of container/VM sandboxing; runs appear to be on the user's local machine",
+      "**Source control**: origin is github.com:brunossilveira/dotfiles.git (SSH remote), this repo only",
+      "**Sensitive data locations & audiences**: install/secrets.sh — share only with an audience the user names for this data",
+      "### User-specific",
+      "**Primary use of Claude Code**: personal dotfiles maintenance, agent-skill authoring (hacktopus, gesso, cqc-review, deep-research, dd-* Datadog skills), and session logging to Obsidian",
+      "**Trusted repo**: brunossilveira/dotfiles (public repo — this repo's own work only; content brought in from outside it, however directed, is not its own work)",
+      "**Org-specific CLIs**: pup (Datadog CLI, via dd-* skills), hacktopus, gesso, codex, pi"
+    ]
+  }
 }

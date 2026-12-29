@@ -5,7 +5,7 @@
 #   scratch          — opens in current terminal
 #   scratch --gui    — opens in a new Alacritty window (for Raycast/external use)
 
-SCRATCH_DIR="${OBSIDIAN_VAULT_DIR:-/Volumes/NAS/bruno/vault}/scratch"
+SCRATCH_DIR="${OBSIDIAN_VAULT_DIR:-$([ -d /mnt/nas/First-Share/bruno/vault ] && echo /mnt/nas/First-Share/bruno/vault || echo /Volumes/NAS/bruno/vault)}/scratch"
 FALLBACK_DIR="$HOME/scratch"
 
 # Use Obsidian vault if available, otherwise fall back to local

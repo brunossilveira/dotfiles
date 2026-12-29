@@ -53,7 +53,10 @@ NON_CODE_NAMES = frozenset({
     "codeowners",
 })
 # Throwaway workspaces. Edits here are scratch work, not deliverables.
-SCRATCH_PREFIXES = ("/tmp/", "/private/tmp/", "/var/folders/")
+SCRATCH_PREFIXES = (
+    "/tmp/", "/private/tmp/", "/var/folders/",
+    str(Path.home() / ".hermes" / "cache" / "scratch") + "/",
+)
 
 HEREDOC_START_RE = re.compile(r"<<-?\s*[\"']?([A-Za-z_][A-Za-z0-9_]*)[\"']?")
 PATCH_PATH_RE = re.compile(r"^\*\*\* (?:Add|Delete|Update) File: (.+)$", re.MULTILINE)

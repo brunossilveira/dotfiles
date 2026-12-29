@@ -3,42 +3,39 @@ set -Eeuo pipefail
 
 info() { echo "→ $1"; }
 
-info "Installing PI coding agent..."
+repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+pi_package="@earendil-works/pi-coding-agent"
+pi_version="$(jq -er --arg package "$pi_package" '.devDependencies[$package]' "$repo_root/.pi/check/package.json")"
 
-if command -v pi > /dev/null 2>&1; then
-  current_version=$(pi --version 2>/dev/null || echo "unknown")
-  info "PI already installed (v${current_version}), upgrading..."
-  npm install -g @mariozechner/pi-coding-agent@latest
-else
-  npm install -g @mariozechner/pi-coding-agent
+info "Installing PI coding agent ${pi_version}..."
+
+if mise which pi > /dev/null 2>&1; then
+  mise use --global "pi@${pi_version}"
+elif [[ "$(pi --version 2> /dev/null || true)" != "$pi_version" ]]; then
+  npm install -g --ignore-scripts "${pi_package}@${pi_version}"
 fi
 
-# Verify installation
-if command -v pi > /dev/null 2>&1; then
-  info "PI $(pi --version) installed successfully"
-else
-  echo "Warning: PI installation failed. Install manually: npm install -g @mariozechner/pi-coding-agent"
+installed_version="$(pi --version)"
+if [[ "$installed_version" != "$pi_version" ]]; then
+  echo "PI ${pi_version} expected, found ${installed_version}" >&2
   exit 1
 fi
 
-DOTFILES_DIR="$(cd "$(dirname "$0")/.." && pwd)"
+info "Installing PI packages..."
+for package in \
+  npm:pi-subagents@0.90.0 \
+  npm:pi-intercom@0.19.0 \
+  npm:pi-mcp-adapter@7.0.1 \
+  npm:pi-context-view@0.8.4; do
+  pi install "$package"
+done
+
+info "Applying tracked subagent models..."
+settings="$HOME/.pi/agent/settings.json"
+merged_settings="$(mktemp "${settings}.XXXXXX")"
+trap 'rm -f "$merged_settings"' EXIT
+jq --slurpfile subagents "$repo_root/.pi/agent/subagents.json" '.subagents = $subagents[0]' "$settings" > "$merged_settings"
+mv "$merged_settings" "$settings"
 
 # ~/.pi/agent/AGENTS.md is handled by link.sh — .pi/agent/AGENTS.md is a repo
-# symlink to .claude/CLAUDE.md, same as .codex/AGENTS.md.
-
-# Apply patches
-PI_ROOT="$(npm root -g)/@mariozechner/pi-coding-agent"
-PATCHES_DIR="$DOTFILES_DIR/.pi/patches"
-
-if [ -d "$PATCHES_DIR" ]; then
-  for patch_file in "$PATCHES_DIR"/*.patch; do
-    [ -f "$patch_file" ] || continue
-    patch_name="$(basename "$patch_file")"
-    if patch -p1 --dry-run -d "$PI_ROOT" < "$patch_file" > /dev/null 2>&1; then
-      patch -p1 -d "$PI_ROOT" < "$patch_file"
-      info "Applied patch: $patch_name"
-    else
-      echo "Warning: Patch $patch_name failed to apply (PI version may have changed)"
-    fi
-  done
-fi
+# symlink to .agents/AGENTS.md, same as .codex/AGENTS.md.
