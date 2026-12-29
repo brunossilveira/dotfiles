@@ -5,7 +5,7 @@
   "attribution": {
     "commit": ""
   },
-  "model": "fable[1m]",
+  "model": "opus",
   "hooks": {
     "PreToolUse": [
       {
@@ -47,7 +47,16 @@
   },
   "enabledPlugins": {
     "swift-lsp@claude-plugins-official": true,
-    "ruby-lsp@claude-plugins-official": true
+    "ruby-lsp@claude-plugins-official": true,
+    "lexy@lexy-app": true
+  },
+  "extraKnownMarketplaces": {
+    "lexy-app": {
+      "source": {
+        "source": "directory",
+        "path": "/Users/bruno/.local/share/lexy/claude-code"
+      }
+    }
   },
   "effortLevel": "high",
   "pluginConfigs": {
