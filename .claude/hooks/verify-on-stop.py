@@ -54,7 +54,7 @@ NON_CODE_NAMES = frozenset({
 })
 # Throwaway workspaces. Edits here are scratch work, not deliverables.
 SCRATCH_PREFIXES = (
-    "/tmp/", "/private/tmp/", "/var/folders/",
+    "/tmp/", "/private/tmp/", "/var/folders/", "/private/var/folders/",
     str(Path.home() / ".hermes" / "cache" / "scratch") + "/",
 )
 
