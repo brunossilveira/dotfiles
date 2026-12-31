@@ -59,7 +59,8 @@
     "ruby-lsp@claude-plugins-official": true,
     "great-questions@great-questions-local": true,
     "rust-analyzer-lsp@claude-plugins-official": true,
-    "lexy@lexy-app": true
+    "lexy@lexy-app": true,
+    "stripe@anthropic-plugin-directory": true
   },
   "extraKnownMarketplaces": {
     "great-questions-local": {
