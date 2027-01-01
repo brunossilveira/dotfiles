@@ -1,0 +1,4 @@
+interface:
+  display_name: "OctaneSaga Vehicle"
+  short_description: "Design, build and verify an OctaneSaga racer"
+  default_prompt: "Use $octane-vehicle to turn my new racer idea into concept images for review."
