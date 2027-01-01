@@ -1,5 +1,6 @@
 import os
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -24,6 +25,7 @@ def process_start(pid):
     return Path("/proc/%d/stat" % pid).read_text().split()[21]
 
 
+@unittest.skipUnless(sys.platform == "linux", "the sweep script needs flock and /proc")
 class SweepMergedWorktreesTest(unittest.TestCase):
     def setUp(self):
         temp_dir = tempfile.TemporaryDirectory()

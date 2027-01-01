@@ -198,3 +198,7 @@ autoload -U +X bashcompinit && bashcompinit
 complete -o nospace -C /usr/local/bin/terraform terraform
 
 eval "$(mise activate zsh)"
+
+
+# Added by Antigravity CLI installer
+export PATH="/Users/bruno/.local/bin:$PATH"
